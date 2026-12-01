@@ -283,3 +283,58 @@ h1,h2,h3,h4,.pet-hero-title,.exec-title,.exec-card-title,
   }
   .pet-hero,.exec-hero{padding:24px 18px!important;border-radius:16px!important;}
 }
+
+/* Estados nativos do Streamlit: equivalentes aos cartões e botões do HTML. */
+[data-testid="stMain"] .block-container,[data-testid="stMainBlockContainer"]{
+ max-width:1280px!important;padding:32px clamp(16px,3vw,44px) 72px!important;
+}
+[data-testid="stSidebar"] .lovable-brand .lovable-brand-copy small.lovable-brand-region{color:#E45221!important}
+[data-testid="stSidebar"] hr{border-color:#E2EBF2!important}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:is([aria-current="page"],[aria-current="true"],[data-active="true"]),
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:is([aria-current="page"],[aria-current="true"],[data-active="true"]) *{
+ background-color:#FDEEE8!important;color:#B83A12!important;
+}
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) [data-testid="stExpander"] details,
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) [data-testid="stExpander"] details>summary,
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) [data-testid="stExpander"] details:not([open])>summary,
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) [data-testid="stExpander"] details[open]>summary,
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) [data-testid="stExpanderDetails"]{
+ background:#fff!important;color:#123A5A!important;border-color:#E2EBF2!important;box-shadow:none!important;
+}
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) details>summary [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) details:not([open])>summary [data-testid="stMarkdownContainer"] p{
+ color:#123A5A!important;
+}
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) details:not([open])>summary [data-testid="stMarkdownContainer"]::after{
+ color:#5D7489!important;
+}
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) details>summary::after{
+ color:#1F5F8B!important;background:#EAF5FB!important;border-color:#E2EBF2!important;
+}
+[data-testid="stSidebar"] :is(.st-key-siscan_year_panel,.st-key-siscan_city_panel) details>summary::before{
+ color:#1F5F8B!important;background-color:transparent!important;border-color:#B7D5E7!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button,
+[data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stButton"] button{
+ background:#fff!important;color:#123A5A!important;border-color:#D8E5EF!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button:is([aria-pressed="true"],[data-selected="true"],[aria-checked="true"]),
+[data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stButton"] button[kind="primary"]{
+ background:#E45221!important;color:#fff!important;border-color:#E45221!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stButton"] button[kind="primary"] *,
+[data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button:is([aria-pressed="true"],[data-selected="true"],[aria-checked="true"]) *{color:#fff!important}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .filter-period-label{color:#5D7489!important}
+[data-testid="stMain"] [data-testid="stMetricLabel"] p,.exec-metric-label{margin-top:14px!important}
+[data-testid="stMain"] [data-testid="stPopover"]{display:flex;justify-content:flex-end}
+[data-testid="stMain"] [data-testid="stPopover"] button{
+ width:auto!important;min-height:32px!important;padding:6px 12px!important;
+ border:0!important;border-radius:999px!important;background:#FDEEE8!important;
+ color:#B83A12!important;font:700 13.5px/1.3 Manrope,Arial,sans-serif!important;
+}
+[data-testid="stMain"] [data-testid="stPopover"] button *{color:inherit!important}
+[data-testid="stMain"] [data-testid="stPopover"] button[aria-expanded="true"]{
+ background:#E45221!important;color:#fff!important;
+}
+[data-testid="stPopoverBody"]{background:#fff!important;color:#123A5A!important;max-width:min(460px,85vw)!important}
+@media(max-width:600px){[data-testid="stMain"] .block-container,[data-testid="stMainBlockContainer"]{padding:16px 12px 32px!important}}
