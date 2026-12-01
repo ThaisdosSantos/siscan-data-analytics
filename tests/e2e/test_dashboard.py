@@ -355,7 +355,9 @@ def test_rotulos_visualizacao_territorial(dashboard: Page) -> None:
     for nome in ("Alegrete", "Itaqui", "Uruguaiana", "Quaraí", "São Gabriel",
                  "Maçambará", "Manoel Viana", "Barra do Quaraí", "Rosário do Sul",
                  "Livramento", "Sta. Margarida"):
-        expect(rotulos.filter(has_text=nome)).to_have_count(1)
+        rotulo = rotulos.and_(frame.get_by_text(nome, exact=True))
+        expect(rotulo).to_have_count(1)
+        expect(rotulo).to_be_visible()
     sem_erros(dashboard)
 
 
