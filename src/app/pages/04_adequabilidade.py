@@ -269,57 +269,61 @@ def renderizar_evolucao_anual(dados: pd.DataFrame) -> None:
     )
     series = agregar_evolucao_anual(dados)
     if not series.empty:
-        st.subheader("Evolução anual de amostras insatisfatórias e rejeitadas")
-        st.markdown(
-            "Mostra **quantas amostras insatisfatórias e rejeitadas foram registradas "
-            "em cada ano**, permitindo acompanhar mudanças no volume dessas categorias."
-        )
-        with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual da adequabilidade · 2", use_container_width=False):
+        with st.container(key="chart_card_04_adequabilidade_271", border=True):
+            title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+            with title_col:
+                st.subheader("Evolução anual de amostras insatisfatórias e rejeitadas")
+            with help_col:
+                with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual da adequabilidade · 2", use_container_width=False):
+                    st.markdown(
+                        "**Eixo horizontal:** anos selecionados. **Eixo vertical:** "
+                        "quantidade de amostras. A linha **laranja** representa "
+                        "amostras insatisfatórias e a linha **azul-claro**, rejeitadas. "
+                        "Cada ponto mostra o total registrado naquela categoria e ano. "
+                        "Uma linha ascendente indica aumento do **número absoluto** "
+                        "de amostras, não necessariamente piora proporcional da qualidade: "
+                        "o volume total de exames também pode ter mudado. "
+                        "Os resultados não indicam quantas mulheres distintas foram atendidas."
+                    )
             st.markdown(
-                "**Eixo horizontal:** anos selecionados. **Eixo vertical:** "
-                "quantidade de amostras. A linha **laranja** representa "
-                "amostras insatisfatórias e a linha **azul-claro**, rejeitadas. "
-                "Cada ponto mostra o total registrado naquela categoria e ano. "
-                "Uma linha ascendente indica aumento do **número absoluto** "
-                "de amostras, não necessariamente piora proporcional da qualidade: "
-                "o volume total de exames também pode ter mudado. "
-                "Os resultados não indicam quantas mulheres distintas foram atendidas."
+                "Mostra **quantas amostras insatisfatórias e rejeitadas foram registradas "
+                "em cada ano**, permitindo acompanhar mudanças no volume dessas categorias."
             )
-        fig = px.line(
-            series, x="ano", y="quantidade_amostras", color="categoria", markers=True,
-            color_discrete_map=CORES_INADEQUADAS,
-            title="Quantidade anual de amostras por categoria",
-            labels={"quantidade_amostras": "Quantidade de amostras", "ano": "Ano", "categoria": ""},
-        )
-        fig.update_xaxes(type="category")
-        fig.update_yaxes(tickformat=",d", rangemode="tozero")
-        fig.update_traces(
-            hovertemplate="Ano: %{x}<br>Quantidade: %{y:,.0f} amostras<extra>%{fullData.name}</extra>"
-        )
-        # Os rótulos de valores são exclusivos do PNG exportado.
-        export_fig = copy.deepcopy(fig)
-        for trace in export_fig.data:
-            values = (
-                series.loc[series["categoria"] == trace.name]
-                .sort_values("ano")["quantidade_amostras"]
+            fig = px.line(
+                series, x="ano", y="quantidade_amostras", color="categoria", markers=True,
+                color_discrete_map=CORES_INADEQUADAS,
+                title="Quantidade anual de amostras por categoria",
+                labels={"quantidade_amostras": "Quantidade de amostras", "ano": "Ano", "categoria": ""},
             )
-            trace.update(
-                mode="lines+markers+text",
-                text=[f"{int(value):,}" if pd.notna(value) else "—" for value in values],
-                textposition="top center" if trace.name == INSATISFATORIA else "bottom center",
-                textfont=dict(size=16, color="#1A3B5C"),
+            fig.update_xaxes(type="category")
+            fig.update_yaxes(tickformat=",d", rangemode="tozero")
+            fig.update_traces(
+                hovertemplate="Ano: %{x}<br>Quantidade: %{y:,.0f} amostras<extra>%{fullData.name}</extra>"
             )
-        export_fig.update_layout(
-            paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
-            margin=dict(l=100, r=185, t=95, b=85),
-        )
-        export_fig.update_yaxes(rangemode="tozero")
-        chart_with_right_click_download(
-            fig,
-            filename="adequabilidade_quantidade_anual_categorias.png",
-            height=430,
-            export_fig=export_fig,
-        )
+            # Os rótulos de valores são exclusivos do PNG exportado.
+            export_fig = copy.deepcopy(fig)
+            for trace in export_fig.data:
+                values = (
+                    series.loc[series["categoria"] == trace.name]
+                    .sort_values("ano")["quantidade_amostras"]
+                )
+                trace.update(
+                    mode="lines+markers+text",
+                    text=[f"{int(value):,}" if pd.notna(value) else "—" for value in values],
+                    textposition="top center" if trace.name == INSATISFATORIA else "bottom center",
+                    textfont=dict(size=16, color="#1A3B5C"),
+                )
+            export_fig.update_layout(
+                paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
+                margin=dict(l=100, r=185, t=95, b=85),
+            )
+            export_fig.update_yaxes(rangemode="tozero")
+            chart_with_right_click_download(
+                fig,
+                filename="adequabilidade_quantidade_anual_categorias.png",
+                height=430,
+                export_fig=export_fig,
+            )
 
 
 def renderizar_comparacao_municipal(dados: pd.DataFrame) -> None:
@@ -330,39 +334,43 @@ def renderizar_comparacao_municipal(dados: pd.DataFrame) -> None:
         'Comparação municipal da adequabilidade</h2>',
         unsafe_allow_html=True,
     )
-    st.subheader("Adequabilidade das amostras por município")
-    st.markdown(
-        "Compara a **quantidade e a proporção de amostras insatisfatórias e "
-        "rejeitadas** entre os municípios do período selecionado."
-    )
-    with st.popover("ⓘ Como ler", help="Como interpretar a tabela municipal · 3", use_container_width=False):
+    with st.container(key="chart_card_04_adequabilidade_332", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.subheader("Adequabilidade das amostras por município")
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar a tabela municipal · 3", use_container_width=False):
+                st.markdown(
+                    "**Satisfatória, insatisfatória e rejeitada:** contagens de amostras "
+                    "em cada categoria. **Total:** soma dessas categorias no município. "
+                    "**Taxa de insatisfatórias (%):** quantidade insatisfatória ÷ total × 100. "
+                    "**Taxa de rejeitadas (%):** quantidade rejeitada ÷ total × 100. "
+                    "A última linha totaliza as quantidades e recalcula as taxas "
+                    "sobre o total selecionado, "
+                    "sem somar percentuais municipais. "
+                    "As taxas descrevem adequabilidade da amostra, não alterações citológicas."
+                )
         st.markdown(
-            "**Satisfatória, insatisfatória e rejeitada:** contagens de amostras "
-            "em cada categoria. **Total:** soma dessas categorias no município. "
-            "**Taxa de insatisfatórias (%):** quantidade insatisfatória ÷ total × 100. "
-            "**Taxa de rejeitadas (%):** quantidade rejeitada ÷ total × 100. "
-            "A última linha totaliza as quantidades e recalcula as taxas "
-            "sobre o total selecionado, "
-            "sem somar percentuais municipais. "
-            "As taxas descrevem adequabilidade da amostra, não alterações citológicas."
+            "Compara a **quantidade e a proporção de amostras insatisfatórias e "
+            "rejeitadas** entre os municípios do período selecionado."
         )
-    table = adicionar_totalizador(agregar_municipios(dados))
-    st.markdown(
-        """
-        <style>
-        .pet-table tbody tr:last-child {
-            background: #e7f1f8 !important;
-            font-weight: 750;
-            border-top: 2px solid #006C9A;
-        }
-        .pet-table tbody tr:last-child td {
-            font-weight: 750;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-    export_table(table, "siscan_adequabilidade.csv")
+        table = adicionar_totalizador(agregar_municipios(dados))
+        st.markdown(
+            """
+            <style>
+            .pet-table tbody tr:last-child {
+                background: #e7f1f8 !important;
+                font-weight: 750;
+                border-top: 2px solid #006C9A;
+            }
+            .pet-table tbody tr:last-child td {
+                font-weight: 750;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        export_table(table, "siscan_adequabilidade.csv")
 
 
 def main() -> None:
