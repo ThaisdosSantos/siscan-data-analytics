@@ -101,7 +101,7 @@ def test_cabecalho_adequabilidade_sem_corte(dashboard: Page, largura: int, altur
 def test_ordenacao_razao_anual_antes_da_tabela(dashboard: Page) -> None:
     """Mantém orientações, filtro de ordenação e tabela na sequência visual."""
     navegar(dashboard, "Faixa etária", "Faixa etária e produção de exames")
-    interpretacao = dashboard.get_by_text("Como interpretar esta tabela (Razão Anual %)", exact=False)
+    interpretacao = dashboard.locator(".st-key-razao_anual_ajuda_tabela").get_by_role("button", name="ⓘ Como ler", exact=True)
     filtro = dashboard.locator(".st-key-ordenacao_tabela_razao_anual_q3")
     tabela = dashboard.locator(".q3-razao-heatmap")
     expect(interpretacao).to_be_visible()
@@ -112,6 +112,9 @@ def test_ordenacao_razao_anual_antes_da_tabela(dashboard: Page) -> None:
     primeira, segunda, terceira = caixas
     assert primeira["y"] + primeira["height"] <= segunda["y"]
     assert segunda["y"] + segunda["height"] <= terceira["y"]
+    interpretacao.click()
+    expect(dashboard.get_by_text("Como ler as cores do heatmap:", exact=True)).to_be_visible()
+    dashboard.keyboard.press("Escape")
     sem_erros(dashboard)
 
 
@@ -341,4 +344,29 @@ def test_responsividade(dashboard: Page) -> None:
     expect(dashboard.get_by_role("heading", level=1)).to_be_visible()
     expect(dashboard.locator(".exec-metric-value").first).to_have_text("79.420")
     expect(dashboard.locator(".exec-metric-value")).to_have_count(4)
+    sem_erros(dashboard)
+
+
+def test_rotulos_visualizacao_territorial(dashboard: Page) -> None:
+    """Confirma os onze rótulos permanentes do diagrama territorial."""
+    frame = dashboard.frame_locator(".st-key-exec-bubble-card iframe").first
+    rotulos = frame.locator(".annotation-text")
+    expect(rotulos).to_have_count(11, timeout=30_000)
+    for nome in ("Alegrete", "Itaqui", "Uruguaiana", "Quaraí", "São Gabriel",
+                 "Maçambará", "Manoel Viana", "Barra do Quaraí", "Rosário do Sul",
+                 "Livramento", "Sta. Margarida"):
+        expect(rotulos.filter(has_text=nome)).to_have_count(1)
+    sem_erros(dashboard)
+
+
+def test_hover_filtros_legivel(dashboard: Page) -> None:
+    """Verifica o fundo claro dos itens não selecionados sob o mouse."""
+    for chave, nome in (("siscan_year_panel", "2020"), ("siscan_city_panel", "Alegrete")):
+        abrir_filtro(dashboard, chave)
+        painel = dashboard.locator(f".st-key-{chave}")
+        painel.get_by_role("button", name="Limpar", exact=True).click()
+        expect(painel.get_by_role("progressbar")).to_have_attribute("aria-valuenow", "0")
+        item = painel.get_by_role("button", name=nome, exact=True)
+        item.hover()
+        expect(item).to_have_css("background-color", "rgb(234, 245, 251)")
     sem_erros(dashboard)
