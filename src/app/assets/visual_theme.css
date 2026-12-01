@@ -356,3 +356,32 @@ h1,h2,h3,h4,.pet-hero-title,.exec-title,.exec-card-title,
 [data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel [data-testid="stPills"] button:focus-visible {
   outline:2px solid #1F5F8B!important;outline-offset:2px;
 }
+
+/* Cabeçalho lateral fiel à referência: logo integral, sem controle de recolhimento no desktop. */
+[data-testid="stSidebar"] .lovable-brand .lovable-mark {
+  flex:0 0 auto!important;display:block!important;width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;padding:0!important;border:0!important;
+}
+[data-testid="stSidebar"] .lovable-brand .lovable-mark img {
+  display:block!important;width:100%!important;max-width:220px!important;
+  height:auto!important;max-height:none!important;object-fit:contain!important;
+  border-radius:0!important;margin:0!important;
+}
+[data-testid="stSidebar"] .lovable-brand {
+  gap:8px!important;padding:0 5px 15px!important;margin-top:0!important;
+}
+@media(min-width:901px){
+  [data-testid="stSidebar"] [data-testid="stSidebarHeader"] {
+    display:none!important;height:0!important;min-height:0!important;padding:0!important;
+  }
+  [data-testid="stSidebar"] :is([data-testid="stSidebarCollapseButton"],[data-testid="stSidebarCollapseControl"]) {
+    display:none!important;
+  }
+  [data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top:18px!important;
+  }
+  [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+    padding-top:0!important;
+  }
+}
