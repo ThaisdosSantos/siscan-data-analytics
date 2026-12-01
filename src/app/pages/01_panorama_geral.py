@@ -226,7 +226,7 @@ def renderizar_evolucao_mensal(
         "Apresenta a **quantidade de exames registrada a cada mês** no recorte "
         "selecionado, permitindo observar aumentos, reduções e possíveis padrões ao longo do tempo."
     )
-    with st.expander("ℹ️ Como interpretar a evolução mensal", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a evolução mensal · 1", use_container_width=False):
         st.markdown(
             "**Eixo horizontal:** meses e anos. **Eixo vertical:** quantidade de exames. "
             "Pontos mais altos indicam maior volume mensal; pontos mais baixos, menor volume. "
@@ -276,7 +276,7 @@ def renderizar_volume_municipal(bycity: pd.DataFrame) -> None:
         "Compara o **total de exames registrados em cada município** durante "
         "o período selecionado, destacando os maiores e menores volumes."
     )
-    with st.expander("ℹ️ Como interpretar o volume municipal", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar o volume municipal · 2", use_container_width=False):
         st.markdown(
             "Cada barra representa um município; barras mais longas indicam "
             "mais exames acumulados no período. A comparação utiliza **quantidades absolutas**, "
@@ -324,7 +324,7 @@ def renderizar_evolucao_anual(
         "Mostra a **evolução anual do volume de exames em cada município**, "
         "em gráficos separados para facilitar a comparação de tendências."
     )
-    with st.expander("ℹ️ Como interpretar a evolução anual", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual · 3", use_container_width=False):
         st.markdown(
             "**Eixo horizontal:** anos selecionados. **Eixo vertical:** quantidade anual "
             "de exames do município. Linhas ascendentes indicam aumento de registros; "
@@ -594,7 +594,7 @@ def renderizar_variacao_anual(
             "Compara a **variação percentual dos exames entre anos consecutivos** "
             "para cada município. Azul indica aumento e vermelho indica redução."
         )
-        with st.expander("ℹ️ Como interpretar a matriz de variação", expanded=False):
+        with st.popover("ⓘ Como ler", help="Como interpretar a matriz de variação · 4", use_container_width=False):
             st.markdown(
                 "Cada **linha** corresponde a um município e cada **coluna** a uma "
                 "transição, como 2023→2024. **+20.00%** significa 20% mais exames "
@@ -704,7 +704,7 @@ def renderizar_variacao_anual(
             "comparação anual. **Azul, à direita do zero**, indica aumento; "
             "**vermelho, à esquerda**, indica redução."
         )
-        with st.expander("ℹ️ Como interpretar o ranking", expanded=False):
+        with st.popover("ⓘ Como ler", help="Como interpretar o ranking · 5", use_container_width=False):
             st.markdown(
                 "Cada ranking compara o total de exames de **dois anos consecutivos**. "
                 "Quanto maior a distância da barra ao zero, maior a variação. "
