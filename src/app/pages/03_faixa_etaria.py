@@ -1010,96 +1010,100 @@ def renderizar_tabela_consolidada(base_consolidada: pd.DataFrame) -> None:
         '<h2 class="q3-section-title"><span class="q3-section-index">03</span>'
         'Comparação com a referência populacional</h2>', unsafe_allow_html=True,
     )
-    st.markdown("#### Tabela consolidada de exames na população-alvo (25–64 anos)")
-    st.markdown(
-        "Compara a **média anual de exames registrados** com uma referência "
-        "exploratória equivalente a **33% da população feminina de 25 a 64 anos** "
-        "em cada município."
-    )
-    with st.popover("ⓘ Como ler", help="Como interpretar a comparação populacional · 6", use_container_width=False):
+    with st.container(key="chart_card_03_faixa_etaria_1012", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.markdown("#### Tabela consolidada de exames na população-alvo (25–64 anos)")
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar a comparação populacional · 6", use_container_width=False):
+                st.markdown(
+                    "**População de referência:** mulheres de 25 a 64 anos no Censo IBGE 2022. "
+                    "**Referência anual (33%):** população × 0,33. "
+                    "**Média anual de exames:** média dos registros nos anos com dados selecionados. "
+                    "**Diferença anual média:** média observada menos o volume de referência "
+                    "(negativa quando abaixo; positiva quando acima). "
+                    "**Atingimento (%):** média observada ÷ referência × 100; "
+                    "100% indica igualdade entre os volumes. "
+                    "O parâmetro de 33% é uma adaptação exploratória do indicador 1.5 "
+                    "IDSS/ANS (ano-base 2023), não sua aplicação oficial e **não mede "
+                    "cobertura de mulheres distintas**. A linha total soma os volumes "
+                    "dos municípios selecionados."
+                )
         st.markdown(
-            "**População de referência:** mulheres de 25 a 64 anos no Censo IBGE 2022. "
-            "**Referência anual (33%):** população × 0,33. "
-            "**Média anual de exames:** média dos registros nos anos com dados selecionados. "
-            "**Diferença anual média:** média observada menos o volume de referência "
-            "(negativa quando abaixo; positiva quando acima). "
-            "**Atingimento (%):** média observada ÷ referência × 100; "
-            "100% indica igualdade entre os volumes. "
-            "O parâmetro de 33% é uma adaptação exploratória do indicador 1.5 "
-            "IDSS/ANS (ano-base 2023), não sua aplicação oficial e **não mede "
-            "cobertura de mulheres distintas**. A linha total soma os volumes "
-            "dos municípios selecionados."
+            "Compara a **média anual de exames registrados** com uma referência "
+            "exploratória equivalente a **33% da população feminina de 25 a 64 anos** "
+            "em cada município."
         )
-    resumo_consolidado = calcular_resumo_consolidado(base_consolidada)
-    linha_total_consolidado = calcular_total_consolidado(resumo_consolidado)
+        resumo_consolidado = calcular_resumo_consolidado(base_consolidada)
+        linha_total_consolidado = calcular_total_consolidado(resumo_consolidado)
 
-    ordenar_tabela_consolidada = st.selectbox(
-        "Ordenar por",
-        options=[
-            "A–Z (município)",
-            "Maior para menor (média anual de exames)",
-            "Atingimento da referência (%) — decrescente",
-        ],
-        index=0,
-        key="ordenacao_tabela_consolidada_q3",
-        help=(
-            "A–Z ordena os municípios alfabeticamente; maior para menor considera "
-            "a média anual de exames; atingimento decrescente começa pelos maiores "
-            "percentuais. A linha TOTAL permanece ao final."
-        ),
-    )
-    if ordenar_tabela_consolidada == "Maior para menor (média anual de exames)":
-        resumo_consolidado = resumo_consolidado.sort_values(
-            ["media_exames", "municipio"],
-            ascending=[False, True],
-            kind="stable",
+        ordenar_tabela_consolidada = st.selectbox(
+            "Ordenar por",
+            options=[
+                "A–Z (município)",
+                "Maior para menor (média anual de exames)",
+                "Atingimento da referência (%) — decrescente",
+            ],
+            index=0,
+            key="ordenacao_tabela_consolidada_q3",
+            help=(
+                "A–Z ordena os municípios alfabeticamente; maior para menor considera "
+                "a média anual de exames; atingimento decrescente começa pelos maiores "
+                "percentuais. A linha TOTAL permanece ao final."
+            ),
         )
-    elif ordenar_tabela_consolidada == "Atingimento da referência (%) — decrescente":
-        resumo_consolidado = resumo_consolidado.sort_values(
-            ["atingimento_pct", "municipio"],
-            ascending=[False, True],
-            na_position="last",
-            kind="stable",
+        if ordenar_tabela_consolidada == "Maior para menor (média anual de exames)":
+            resumo_consolidado = resumo_consolidado.sort_values(
+                ["media_exames", "municipio"],
+                ascending=[False, True],
+                kind="stable",
+            )
+        elif ordenar_tabela_consolidada == "Atingimento da referência (%) — decrescente":
+            resumo_consolidado = resumo_consolidado.sort_values(
+                ["atingimento_pct", "municipio"],
+                ascending=[False, True],
+                na_position="last",
+                kind="stable",
+            )
+        else:
+            resumo_consolidado = resumo_consolidado.sort_values(
+                "municipio", key=lambda nomes: nomes.map(normalize), kind="stable"
+            )
+        resumo_consolidado = pd.concat(
+            [resumo_consolidado, pd.DataFrame([linha_total_consolidado])],
+            ignore_index=True,
         )
-    else:
-        resumo_consolidado = resumo_consolidado.sort_values(
-            "municipio", key=lambda nomes: nomes.map(normalize), kind="stable"
+        colunas_consolidadas = {
+            "municipio": "Município",
+            "populacao": "População elegível (25–64 anos)",
+            "referencia_anual": "Referência anual (33% de exames/ano)",
+            "media_exames": "Média anual de exames executados",
+            "diferenca_anual": "Diferença anual média de exames",
+            "atingimento_pct": "Atingimento da referência (%)",
+        }
+        tabela_consolidada = resumo_consolidado[list(colunas_consolidadas)].rename(
+            columns=colunas_consolidadas
         )
-    resumo_consolidado = pd.concat(
-        [resumo_consolidado, pd.DataFrame([linha_total_consolidado])],
-        ignore_index=True,
-    )
-    colunas_consolidadas = {
-        "municipio": "Município",
-        "populacao": "População elegível (25–64 anos)",
-        "referencia_anual": "Referência anual (33% de exames/ano)",
-        "media_exames": "Média anual de exames executados",
-        "diferenca_anual": "Diferença anual média de exames",
-        "atingimento_pct": "Atingimento da referência (%)",
-    }
-    tabela_consolidada = resumo_consolidado[list(colunas_consolidadas)].rename(
-        columns=colunas_consolidadas
-    )
-    display_table(
-        tabela_consolidada,
-        integer_columns=[
-            "População elegível (25–64 anos)",
-            "Referência anual (33% de exames/ano)",
-            "Média anual de exames executados",
-            "Diferença anual média de exames",
-        ],
-        percent_columns=["Atingimento da referência (%)"],
-        large=True,
-        consolidated_style=True,
-    )
-    st.download_button(
-        "⬇️ Exportar tabela consolidada (CSV)",
-        data=tabela_consolidada.to_csv(index=False, sep=";", decimal=".").encode("utf-8-sig"),
-        file_name="siscan_tabela_consolidada_exames_25_64.csv",
-        mime="text/csv",
-        key="exportar_tabela_consolidada_25_64",
-    )
-    renderizar_nota_consolidada(resumo_consolidado, base_consolidada)
+        display_table(
+            tabela_consolidada,
+            integer_columns=[
+                "População elegível (25–64 anos)",
+                "Referência anual (33% de exames/ano)",
+                "Média anual de exames executados",
+                "Diferença anual média de exames",
+            ],
+            percent_columns=["Atingimento da referência (%)"],
+            large=True,
+            consolidated_style=True,
+        )
+        st.download_button(
+            "⬇️ Exportar tabela consolidada (CSV)",
+            data=tabela_consolidada.to_csv(index=False, sep=";", decimal=".").encode("utf-8-sig"),
+            file_name="siscan_tabela_consolidada_exames_25_64.csv",
+            mime="text/csv",
+            key="exportar_tabela_consolidada_25_64",
+        )
+        renderizar_nota_consolidada(resumo_consolidado, base_consolidada)
 
 
 def renderizar_detalhamento_razao(cob: pd.DataFrame) -> None:
