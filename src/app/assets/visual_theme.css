@@ -423,3 +423,22 @@ h1,h2,h3,h4,.pet-hero-title,.exec-title,.exec-card-title,
 [data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pillsActive"],[aria-pressed="true"]) :is(p,span,div) {
  color:#123A5A!important;-webkit-text-fill-color:#123A5A!important;
 }
+
+/* Hover suave, com contraste explícito, sem alterar a seleção. */
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pills"],[aria-pressed="false"]):hover,
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_city_scroll [data-testid="stCheckbox"] label:not(:has(input:checked,[aria-checked="true"])):hover {
+ background:#EAF5FB!important;border-color:#B7D5E7!important;color:#123A5A!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pills"],[aria-pressed="false"]):hover *,
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_city_scroll [data-testid="stCheckbox"] label:not(:has(input:checked,[aria-checked="true"])):hover * {
+ color:#123A5A!important;-webkit-text-fill-color:#123A5A!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pillsActive"],[aria-pressed="true"]):hover {
+ background:#FADDD0!important;border-color:#E45221!important;color:#123A5A!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_city_scroll [data-testid="stCheckbox"] label:has(input:checked,[aria-checked="true"]):hover {
+ background:#C34419!important;border-color:#C34419!important;color:#fff!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_city_scroll [data-testid="stCheckbox"] label:has(input:checked,[aria-checked="true"]):hover * {
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
