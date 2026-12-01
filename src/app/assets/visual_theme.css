@@ -442,3 +442,14 @@ h1,h2,h3,h4,.pet-hero-title,.exec-title,.exec-card-title,
 [data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_city_scroll [data-testid="stCheckbox"] label:has(input:checked,[aria-checked="true"]):hover * {
  color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
+
+/* Visão executiva: ocupa a área disponível ao lado do menu, inclusive com zoom reduzido. */
+@media(min-width:901px){
+  [data-testid="stMain"] .block-container:has(.exec-hero),
+  [data-testid="stMainBlockContainer"]:has(.exec-hero){
+    width:100%!important;
+    max-width:100%!important;
+    margin-inline:0!important;
+    padding-inline:clamp(20px,2.4vw,40px)!important;
+  }
+}
