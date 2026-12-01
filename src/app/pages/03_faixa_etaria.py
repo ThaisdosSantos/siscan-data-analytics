@@ -618,7 +618,7 @@ def renderizar_perfil_etario(groups: pd.DataFrame) -> None:
         "Os gráficos mostram **a distribuição dos exames por faixa etária** no "
         "recorte selecionado e como essa composição varia entre os municípios."
     )
-    with st.expander("ℹ️ Como interpretar os gráficos de distribuição etária", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar os gráficos de distribuição etária · 1", use_container_width=False):
         st.markdown(
             "**Gráfico de rosca:** mostra a participação de cada grupo no total "
             "de exames selecionados; o centro destaca a faixa-alvo de 25 a 64 anos. "
@@ -664,7 +664,7 @@ def renderizar_cabecalho_evolucao() -> None:
         "Apresenta a **evolução anual dos exames registrados em mulheres de "
         "25 a 64 anos** em cada município do período selecionado."
     )
-    with st.expander("ℹ️ Como interpretar a evolução anual na população-alvo", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual na população-alvo · 2", use_container_width=False):
         st.markdown(
             "Cada painel corresponde a um município. No eixo horizontal estão "
             "os **anos** e, no vertical, o **número de exames registrados na faixa "
@@ -858,7 +858,7 @@ def renderizar_tabela_razao(cob: pd.DataFrame, base: pd.DataFrame) -> None:
         "Compara, por município e ano, a **quantidade de exames na população-alvo "
         "em relação à população feminina de 25 a 64 anos** (IBGE 2022)."
     )
-    with st.expander("ℹ️ O que significa a razão anual de exames?", expanded=False):
+    with st.popover("ⓘ Como ler", help="O que significa a razão anual de exames? · 3", use_container_width=False):
         st.markdown(
             "**Razão anual (%) = exames registrados em mulheres de 25 a 64 anos "
             "÷ população feminina dessa faixa etária (Censo IBGE 2022) × 100.** "
@@ -866,7 +866,7 @@ def renderizar_tabela_razao(cob: pd.DataFrame, base: pd.DataFrame) -> None:
             "A razão serve para comparar produção relativa à população, "
             "**não representa a porcentagem de mulheres distintas rastreadas**."
         )
-    with st.expander("ℹ️ Como interpretar esta tabela (Razão Anual %)", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar esta tabela (Razão Anual %) · 4", use_container_width=False):
         st.markdown(
             "**O que mede:** em cada ano, compara a quantidade de exames "
             "registrados em mulheres de 25–64 anos com a população feminina "
@@ -977,7 +977,7 @@ def renderizar_nota_consolidada(
             )
 
     anos_selecionados_consolidado = sorted(base_consolidada["ano"].unique().tolist())
-    with st.expander("ℹ️ Como interpretar a Capacidade Assistencial (Volume de Exames)", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a Capacidade Assistencial (Volume de Exames) · 5", use_container_width=False):
         st.markdown(
             "**Referência anual (33%):** população feminina de 25–64 anos "
             "× 0,33; adaptação municipal do parâmetro de 33 exames por 100 "
@@ -1016,7 +1016,7 @@ def renderizar_tabela_consolidada(base_consolidada: pd.DataFrame) -> None:
         "exploratória equivalente a **33% da população feminina de 25 a 64 anos** "
         "em cada município."
     )
-    with st.expander("ℹ️ Como interpretar a comparação populacional", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a comparação populacional · 6", use_container_width=False):
         st.markdown(
             "**População de referência:** mulheres de 25 a 64 anos no Censo IBGE 2022. "
             "**Referência anual (33%):** população × 0,33. "
