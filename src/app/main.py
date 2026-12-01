@@ -464,7 +464,7 @@ def construir_diagrama_territorial(
     # Rótulos acima das camadas de bolhas, sem interceptar o hover.
     for municipality, x, y in TERRITORIOS:
         nome = {
-            "Santana do Livramento": "Livramento",
+            "Sant'Ana do Livramento": "Livramento",
             "Santa Margarida do Sul": "Sta. Margarida",
         }.get(municipality, municipality)
         fig.add_annotation(
