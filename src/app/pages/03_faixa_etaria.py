@@ -866,21 +866,22 @@ def renderizar_tabela_razao(cob: pd.DataFrame, base: pd.DataFrame) -> None:
             "A razão serve para comparar produção relativa à população, "
             "**não representa a porcentagem de mulheres distintas rastreadas**."
         )
-    with st.popover("ⓘ Como ler", help="Como interpretar esta tabela (Razão Anual %) · 4", use_container_width=False):
-        st.markdown(
-            "**O que mede:** em cada ano, compara a quantidade de exames "
-            "registrados em mulheres de 25–64 anos com a população feminina "
-            "dessa faixa etária no município (Censo IBGE 2022). "
-            "**Razão (%) = exames registrados ÷ população feminina de 25–64 anos × 100.**\n\n"
-            "**Como ler as cores do heatmap:**\n\n"
-            "- 🟠 **Faixa inferior (≤ 3,00%):** razão anual muito baixa no intervalo exploratório.\n"
-            "- 🔵 **Faixa intermediária (> 3,00% e < 33,00%):** gradiente azul; tons mais fortes indicam razões maiores.\n"
-            "- 🟢 **Faixa superior (≥ 33,00%):** razão igual ou superior ao limite visual de 33%.\n\n"
-            "**Comparação temporal:** compare as colunas para acompanhar como a razão "
-            "varia de um ano para outro. A linha regional usa a soma dos exames "
-            "dividida pela soma das populações, não a média simples dos municípios.\n\n"
+    with st.container(key="razao_anual_ajuda_tabela"):
+        with st.popover("ⓘ Como ler", help="Como interpretar esta tabela (Razão Anual %) · 4", use_container_width=False):
+            st.markdown(
+                "**O que mede:** em cada ano, compara a quantidade de exames "
+                "registrados em mulheres de 25–64 anos com a população feminina "
+                "dessa faixa etária no município (Censo IBGE 2022). "
+                "**Razão (%) = exames registrados ÷ população feminina de 25–64 anos × 100.**\n\n"
+                "**Como ler as cores do heatmap:**\n\n"
+                "- 🟠 **Faixa inferior (≤ 3,00%):** razão anual muito baixa no intervalo exploratório.\n"
+                "- 🔵 **Faixa intermediária (> 3,00% e < 33,00%):** gradiente azul; tons mais fortes indicam razões maiores.\n"
+                "- 🟢 **Faixa superior (≥ 33,00%):** razão igual ou superior ao limite visual de 33%.\n\n"
+                "**Comparação temporal:** compare as colunas para acompanhar como a razão "
+                "varia de um ano para outro. A linha regional usa a soma dos exames "
+                "dividida pela soma das populações, não a média simples dos municípios.\n\n"
 
-        )
+            )
     ordenar_tabela_razao = st.selectbox(
         "Ordenar por",
         options=["A–Z", "Maior média", "Menor média"],
