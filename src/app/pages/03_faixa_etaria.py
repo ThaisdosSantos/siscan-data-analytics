@@ -301,7 +301,7 @@ def configurar_pagina() -> None:
     </style>
     """, unsafe_allow_html=True)
     page_header(
-        "Faixa etária · Q3",
+        "Faixa etária",
         "Faixa etária e produção de exames",
         "Apresenta a distribuição dos exames por faixa etária, as diferenças entre municípios e a evolução da produção, incluindo indicadores que relacionam o volume de exames à população feminina de 25 a 64 anos.",
     )
@@ -398,8 +398,12 @@ def renderizar_rosca(sums: pd.Series, total: float) -> None:
                 showarrow=False, align="center",
             )],
         )
-        st.markdown('<div style="font-size:1.12rem;color:#1A3B5C;font-weight:700">Distribuição dos exames</div>'
-                    '<div style="color:#7C8FA0;font-size:.77rem">Por grupo etário</div>', unsafe_allow_html=True)
+        title_col, help_col = st.columns([3, 2], vertical_alignment="center")
+        with title_col:
+            st.markdown("**Distribuição dos exames**  \nPor grupo etário")
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar o gráfico de rosca", use_container_width=False):
+                st.markdown("Mostra a participação de cada grupo no total de exames selecionados; o centro destaca a faixa-alvo de 25 a 64 anos. Os dados representam registros de exames, e não mulheres distintas.")
         # A legenda HTML não faz parte do PNG; a cópia incorpora a legenda.
         styled_donut = style_chart(fig, height=320)
         export_donut = copy.deepcopy(styled_donut)
@@ -468,12 +472,12 @@ def renderizar_rosca(sums: pd.Series, total: float) -> None:
 def renderizar_composicao_municipal(agg: pd.DataFrame) -> None:
     """Exibe barras empilhadas e ordenação pela participação da faixa-alvo."""
     with st.container(border=True, key="age_bar_card"):
-        st.markdown(
-            '<div style="font-size:1.12rem;color:#1A3B5C;font-weight:700">'
-            'Composição etária por município</div>'
-            '<div style="color:#7C8FA0;font-size:.77rem">Percentual (%)</div>',
-            unsafe_allow_html=True,
-        )
+        title_col, help_col = st.columns([3, 2], vertical_alignment="center")
+        with title_col:
+            st.markdown("**Composição etária por município**  \nPercentual (%)")
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar as barras por município", use_container_width=False):
+                st.markdown("Cada barra representa 100% dos exames daquele município, divididos entre as três faixas etárias. Compare os percentuais, não somente as quantidades absolutas. Os dados representam registros de exames, e não mulheres distintas.")
         bar_order = list(GRUPOS_ETARIOS)
         st.markdown("""
         <style>
@@ -618,14 +622,6 @@ def renderizar_perfil_etario(groups: pd.DataFrame) -> None:
         "Os gráficos mostram **a distribuição dos exames por faixa etária** no "
         "recorte selecionado e como essa composição varia entre os municípios."
     )
-    with st.popover("ⓘ Como ler", help="Como interpretar os gráficos de distribuição etária · 1", use_container_width=False):
-        st.markdown(
-            "**Gráfico de rosca:** mostra a participação de cada grupo no total "
-            "de exames selecionados; o centro destaca a faixa-alvo de 25 a 64 anos. "
-            "**Barras por município:** cada barra representa 100% dos exames "
-            "daquele município, divididos entre as três faixas etárias. "
-            "Compare os percentuais, não somente as quantidades absolutas. "
-            "Os dados representam registros de exames, e não mulheres distintas."
         )
 
     with st.expander("Ver tabela detalhada de exames por município e faixa etária"):
@@ -659,140 +655,144 @@ def renderizar_cabecalho_evolucao() -> None:
         '<h2 class="q3-section-title"><span class="q3-section-index">02</span>'
         'Evolução da produção</h2>', unsafe_allow_html=True,
     )
-    st.markdown("### Quantidade anual de exames na população-alvo (25–64 anos)")
-    st.markdown(
-        "Apresenta a **evolução anual dos exames registrados em mulheres de "
-        "25 a 64 anos** em cada município do período selecionado."
-    )
-    with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual na população-alvo · 2", use_container_width=False):
-        st.markdown(
-            "Cada painel corresponde a um município. No eixo horizontal estão "
-            "os **anos** e, no vertical, o **número de exames registrados na faixa "
-            "de 25 a 64 anos**. Linhas ascendentes indicam aumento de registros; "
-            "descendentes, redução. A quantidade de exames não equivale ao "
-            "número de mulheres distintas rastreadas. A tabela seguinte relaciona "
-            "essa produção à população feminina do Censo IBGE 2022."
         )
 
 
 def renderizar_evolucao_anual(cob: pd.DataFrame) -> None:
     """Exibe facetas de produção anual por município e exportação PNG."""
-    municipios_cob = sorted(cob["municipio"].dropna().unique(), key=normalize)
-    anos_cob = sorted(cob["ano"].unique().tolist())
+    with st.container(key="chart_card_age_evolution", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.markdown("### Quantidade anual de exames na população-alvo (25–64 anos)")
+            st.markdown(
+                "Apresenta a **evolução anual dos exames registrados em mulheres de "
+                "25 a 64 anos** em cada município do período selecionado."
+            )
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual na população-alvo · 2", use_container_width=False):
+                st.markdown(
+                    "Cada painel corresponde a um município. No eixo horizontal estão "
+                    "os **anos** e, no vertical, o **número de exames registrados na faixa "
+                    "de 25 a 64 anos**. Linhas ascendentes indicam aumento de registros; "
+                    "descendentes, redução. A quantidade de exames não equivale ao "
+                    "número de mulheres distintas rastreadas. A tabela seguinte relaciona "
+                    "essa produção à população feminina do Censo IBGE 2022."
+        municipios_cob = sorted(cob["municipio"].dropna().unique(), key=normalize)
+        anos_cob = sorted(cob["ano"].unique().tolist())
 
-    ordenar_quantidade_25_64 = st.selectbox(
-        "Ordenar por",
-        options=["A–Z", "Maior para menor"],
-        index=0,
-        key="ordenacao_quantidade_anual_25_64",
-        help=(
-            "Maior para menor ordena os municípios pelo total de exames "
-            "registrados entre 25 e 64 anos nos anos selecionados."
-        ),
-    )
-    if ordenar_quantidade_25_64 == "Maior para menor":
-        totais_cob = cob.groupby("municipio")["total_exames_25_64"].sum()
-        municipios_cob.sort(
-            key=lambda municipio: (-float(totais_cob.loc[municipio]), normalize(municipio))
+        ordenar_quantidade_25_64 = st.selectbox(
+            "Ordenar por",
+            options=["A–Z", "Maior para menor"],
+            index=0,
+            key="ordenacao_quantidade_anual_25_64",
+            help=(
+                "Maior para menor ordena os municípios pelo total de exames "
+                "registrados entre 25 e 64 anos nos anos selecionados."
+            ),
         )
+        if ordenar_quantidade_25_64 == "Maior para menor":
+            totais_cob = cob.groupby("municipio")["total_exames_25_64"].sum()
+            municipios_cob.sort(
+                key=lambda municipio: (-float(totais_cob.loc[municipio]), normalize(municipio))
+            )
 
-    fig_cob = px.line(
-        cob,
-        x="ano_label",
-        y="total_exames_25_64",
-        facet_col="municipio",
-        facet_col_wrap=3,
-        facet_col_spacing=0.055,
-        facet_row_spacing=0.09,
-        category_orders={
-            "municipio": municipios_cob,
-            "ano_label": [str(ano) for ano in anos_cob],
-        },
-        markers=True,
-        color_discrete_sequence=[OCEAN],
-        labels={
-            "ano_label": "Anos",
-            "total_exames_25_64": "Exames registrados (quantidade)",
-            "municipio": "Município",
-        },
-    )
-    fig_cob.for_each_annotation(
-        lambda annotation: annotation.update(
-            text=annotation.text.split("=", 1)[-1],
+        fig_cob = px.line(
+            cob,
+            x="ano_label",
+            y="total_exames_25_64",
+            facet_col="municipio",
+            facet_col_wrap=3,
+            facet_col_spacing=0.055,
+            facet_row_spacing=0.09,
+            category_orders={
+                "municipio": municipios_cob,
+                "ano_label": [str(ano) for ano in anos_cob],
+            },
+            markers=True,
+            color_discrete_sequence=[OCEAN],
+            labels={
+                "ano_label": "Anos",
+                "total_exames_25_64": "Exames registrados (quantidade)",
+                "municipio": "Município",
+            },
+        )
+        fig_cob.for_each_annotation(
+            lambda annotation: annotation.update(
+                text=annotation.text.split("=", 1)[-1],
+                font=dict(size=13, color=NAVY),
+            )
+        )
+        fig_cob.update_traces(
+            line=dict(width=2.7),
+            marker=dict(size=7),
+            mode="lines+markers",
+            connectgaps=False,
+            hovertemplate=(
+                "Ano: %{x}<br>Exames registrados: %{y:,.0f}<extra></extra>"
+            ),
+        )
+        fig_cob.update_xaxes(
+            matches=None,
+            type="category",
+            categoryorder="array",
+            categoryarray=[str(ano) for ano in anos_cob],
+            showticklabels=True,
+            title_text=None,
+        )
+        fig_cob.update_yaxes(
+            matches=None, showticklabels=True, title_text=None,
+            rangemode="tozero", ticksuffix="", tickformat=",.0f",
+            gridcolor="#E9EDF1", zeroline=False,
+        )
+        fig_cob.add_annotation(
+            x=-0.065, y=0.5, xref="paper", yref="paper",
+            text="Exames registrados", textangle=-90, showarrow=False,
             font=dict(size=13, color=NAVY),
         )
-    )
-    fig_cob.update_traces(
-        line=dict(width=2.7),
-        marker=dict(size=7),
-        mode="lines+markers",
-        connectgaps=False,
-        hovertemplate=(
-            "Ano: %{x}<br>Exames registrados: %{y:,.0f}<extra></extra>"
-        ),
-    )
-    fig_cob.update_xaxes(
-        matches=None,
-        type="category",
-        categoryorder="array",
-        categoryarray=[str(ano) for ano in anos_cob],
-        showticklabels=True,
-        title_text=None,
-    )
-    fig_cob.update_yaxes(
-        matches=None, showticklabels=True, title_text=None,
-        rangemode="tozero", ticksuffix="", tickformat=",.0f",
-        gridcolor="#E9EDF1", zeroline=False,
-    )
-    fig_cob.add_annotation(
-        x=-0.065, y=0.5, xref="paper", yref="paper",
-        text="Exames registrados", textangle=-90, showarrow=False,
-        font=dict(size=13, color=NAVY),
-    )
-    fig_cob.add_annotation(
-        x=0.5, y=-0.075, xref="paper", yref="paper",
-        text="Anos", showarrow=False,
-        xanchor="center", yanchor="top",
-        font=dict(size=13, color=NAVY),
-    )
-    qtd_linhas_cob = (len(municipios_cob) + 2) // 3
-    fig_cob.update_layout(
-        height=max(520, 330 * qtd_linhas_cob),
-        showlegend=False,
-        margin=dict(l=100, r=25, t=65, b=140),
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(color=NAVY, size=11),
-    )
-    export_cob = copy.deepcopy(fig_cob)
-    export_cob.update_traces(
-        mode="lines+markers+text",
-        texttemplate="%{y:,.0f}",
-        textposition="top center",
-        textfont=dict(size=13, color=NAVY),
-        cliponaxis=False,
-    )
-    export_cob.update_yaxes(automargin=True)
-    export_cob.update_layout(
-        title=dict(
-            text="Quantidade anual de exames na população-alvo (25–64 anos)",
-            x=0.5, xanchor="center",
-            font=dict(size=24, color=NAVY),
-        ),
-        width=1650,
-        height=max(850, 430 * qtd_linhas_cob),
-        margin=dict(l=115, r=65, t=135, b=170),
-    )
-    st.caption(
-        "No computador, passe o mouse sobre os pontos para consultar os valores. "
-        "No celular, toque nos pontos e deslize o gráfico para os lados."
-    )
-    chart_with_right_click_download(
-        fig_cob,
-        filename="faixa_etaria_quantidade_anual_exames_25_64_municipios.png",
-        height=fig_cob.layout.height,
-        min_chart_width=820,
-        export_fig=export_cob,
+        fig_cob.add_annotation(
+            x=0.5, y=-0.075, xref="paper", yref="paper",
+            text="Anos", showarrow=False,
+            xanchor="center", yanchor="top",
+            font=dict(size=13, color=NAVY),
+        )
+        qtd_linhas_cob = (len(municipios_cob) + 2) // 3
+        fig_cob.update_layout(
+            height=max(520, 330 * qtd_linhas_cob),
+            showlegend=False,
+            margin=dict(l=100, r=25, t=65, b=140),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+            font=dict(color=NAVY, size=11),
+        )
+        export_cob = copy.deepcopy(fig_cob)
+        export_cob.update_traces(
+            mode="lines+markers+text",
+            texttemplate="%{y:,.0f}",
+            textposition="top center",
+            textfont=dict(size=13, color=NAVY),
+            cliponaxis=False,
+        )
+        export_cob.update_yaxes(automargin=True)
+        export_cob.update_layout(
+            title=dict(
+                text="Quantidade anual de exames na população-alvo (25–64 anos)",
+                x=0.5, xanchor="center",
+                font=dict(size=24, color=NAVY),
+            ),
+            width=1650,
+            height=max(850, 430 * qtd_linhas_cob),
+            margin=dict(l=115, r=65, t=135, b=170),
+        )
+        st.caption(
+            "No computador, passe o mouse sobre os pontos para consultar os valores. "
+            "No celular, toque nos pontos e deslize o gráfico para os lados."
+        )
+        chart_with_right_click_download(
+            fig_cob,
+            filename="faixa_etaria_quantidade_anual_exames_25_64_municipios.png",
+            height=fig_cob.layout.height,
+            min_chart_width=820,
+            export_fig=export_cob,
     )
 
 
@@ -853,98 +853,95 @@ def construir_heatmap_razao(
 
 def renderizar_tabela_razao(cob: pd.DataFrame, base: pd.DataFrame) -> None:
     """Apresenta a matriz município × ano e a razão regional ponderada."""
-    st.markdown("#### Razão anual de exames por município e ano (%)")
-    st.markdown(
-        "Compara, por município e ano, a **quantidade de exames na população-alvo "
-        "em relação à população feminina de 25 a 64 anos** (IBGE 2022)."
-    )
-    with st.popover("ⓘ Como ler", help="O que significa a razão anual de exames? · 3", use_container_width=False):
-        st.markdown(
-            "**Razão anual (%) = exames registrados em mulheres de 25 a 64 anos "
-            "÷ população feminina dessa faixa etária (Censo IBGE 2022) × 100.** "
-            "O denominador populacional é fixo para todos os anos. "
-            "A razão serve para comparar produção relativa à população, "
-            "**não representa a porcentagem de mulheres distintas rastreadas**."
-        )
-    with st.container(key="razao_anual_ajuda_tabela"):
-        with st.popover("ⓘ Como ler", help="Como interpretar esta tabela (Razão Anual %) · 4", use_container_width=False):
+    with st.container(key="chart_card_age_ratio", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.markdown("#### Razão anual de exames por município e ano (%)")
             st.markdown(
-                "**O que mede:** em cada ano, compara a quantidade de exames "
-                "registrados em mulheres de 25–64 anos com a população feminina "
-                "dessa faixa etária no município (Censo IBGE 2022). "
-                "**Razão (%) = exames registrados ÷ população feminina de 25–64 anos × 100.**\n\n"
-                "**Como ler as cores do heatmap:**\n\n"
-                "- 🟠 **Faixa inferior (≤ 3,00%):** razão anual muito baixa no intervalo exploratório.\n"
-                "- 🔵 **Faixa intermediária (> 3,00% e < 33,00%):** gradiente azul; tons mais fortes indicam razões maiores.\n"
-                "- 🟢 **Faixa superior (≥ 33,00%):** razão igual ou superior ao limite visual de 33%.\n\n"
-                "**Comparação temporal:** compare as colunas para acompanhar como a razão "
-                "varia de um ano para outro. A linha regional usa a soma dos exames "
-                "dividida pela soma das populações, não a média simples dos municípios.\n\n"
-
+                "Compara, por município e ano, a **quantidade de exames na população-alvo "
+                "em relação à população feminina de 25 a 64 anos** (IBGE 2022)."
             )
-    ordenar_tabela_razao = st.selectbox(
-        "Ordenar por",
-        options=["A–Z", "Maior média", "Menor média"],
-        index=0,
-        key="ordenacao_tabela_razao_anual_q3",
-        help="A média dos percentuais anuais considera apenas os anos selecionados.",
-    )
-    pivo_cob = cob.pivot_table(
-        index="municipio",
-        columns="ano",
-        values="razao_anual_exames_pct",
-        aggfunc="mean",
-    )
-    medias_razao = pivo_cob.mean(axis=1, skipna=True)
-    if ordenar_tabela_razao == "Maior média":
-        ordem_tabela_razao = sorted(
-            pivo_cob.index,
-            key=lambda municipio: (
-                -float(medias_razao.loc[municipio])
-                if pd.notna(medias_razao.loc[municipio]) else float("inf"),
-                normalize(municipio),
-            ),
-        )
-    elif ordenar_tabela_razao == "Menor média":
-        ordem_tabela_razao = sorted(
-            pivo_cob.index,
-            key=lambda municipio: (
-                float(medias_razao.loc[municipio])
-                if pd.notna(medias_razao.loc[municipio]) else float("inf"),
-                normalize(municipio),
-            ),
-        )
-    else:
-        ordem_tabela_razao = sorted(pivo_cob.index, key=normalize)
-    pivo_cob = pivo_cob.reindex(ordem_tabela_razao)
-    pivo_cob.columns = [str(coluna) for coluna in pivo_cob.columns]
-    razao_regional = calcular_razao_regional(base)
-    nome_linha_regional = (
-        "Razão regional — 10ª CRS"
-        if cob["municipio"].nunique() == 11
-        else "Razão agregada — municípios selecionados"
-    )
-    tabela_cob = pivo_cob.reset_index().rename(columns={"municipio": "Município"})
-    linha_regional_csv = {"Município": nome_linha_regional}
-    linha_regional_csv.update({
-        coluna: razao_regional.get(int(coluna), float("nan"))
-        for coluna in pivo_cob.columns
-    })
-    tabela_cob_exportacao = pd.concat(
-        [tabela_cob, pd.DataFrame([linha_regional_csv])],
-        ignore_index=True,
-    )
+        with help_col:
+            with st.container(key="razao_anual_ajuda_tabela"):
+                with st.popover("ⓘ Como ler", help="Como interpretar esta tabela (Razão Anual %) · 4", use_container_width=False):
+                    st.markdown(
+                        "O denominador populacional é fixo para todos os anos. A razão não representa a porcentagem de mulheres distintas rastreadas.\n\n"
+                        "**O que mede:** em cada ano, compara a quantidade de exames "
+                        "registrados em mulheres de 25–64 anos com a população feminina "
+                        "dessa faixa etária no município (Censo IBGE 2022). "
+                        "**Razão (%) = exames registrados ÷ população feminina de 25–64 anos × 100.**\n\n"
+                        "**Como ler as cores do heatmap:**\n\n"
+                        "- 🟠 **Faixa inferior (≤ 3,00%):** razão anual muito baixa no intervalo exploratório.\n"
+                        "- 🔵 **Faixa intermediária (> 3,00% e < 33,00%):** gradiente azul; tons mais fortes indicam razões maiores.\n"
+                        "- 🟢 **Faixa superior (≥ 33,00%):** razão igual ou superior ao limite visual de 33%.\n\n"
+                        "**Comparação temporal:** compare as colunas para acompanhar como a razão "
+                        "varia de um ano para outro. A linha regional usa a soma dos exames "
+                        "dividida pela soma das populações, não a média simples dos municípios.\n\n"
 
-    html_heatmap = construir_heatmap_razao(
-        pivo_cob, linha_regional_csv, nome_linha_regional
-    )
-    st.markdown(html_heatmap, unsafe_allow_html=True)
-    st.download_button(
-        "⬇️ Exportar razão anual de exames (CSV)",
-        tabela_cob_exportacao.to_csv(index=False, sep=";", decimal=".").encode("utf-8-sig"),
-        file_name="siscan_razao_anual_exames_municipio_ano.csv",
-        mime="text/csv",
-        key="exportar_razao_anual_municipio_ano",
+                    )
+        ordenar_tabela_razao = st.selectbox(
+            "Ordenar por",
+            options=["A–Z", "Maior média", "Menor média"],
+            index=0,
+            key="ordenacao_tabela_razao_anual_q3",
+            help="A média dos percentuais anuais considera apenas os anos selecionados.",
+        )
+        pivo_cob = cob.pivot_table(
+            index="municipio",
+            columns="ano",
+            values="razao_anual_exames_pct",
+            aggfunc="mean",
+        )
+        medias_razao = pivo_cob.mean(axis=1, skipna=True)
+        if ordenar_tabela_razao == "Maior média":
+            ordem_tabela_razao = sorted(
+                pivo_cob.index,
+                key=lambda municipio: (
+                    -float(medias_razao.loc[municipio])
+                    if pd.notna(medias_razao.loc[municipio]) else float("inf"),
+                    normalize(municipio),
+                ),
+            )
+        elif ordenar_tabela_razao == "Menor média":
+            ordem_tabela_razao = sorted(
+                pivo_cob.index,
+                key=lambda municipio: (
+                    float(medias_razao.loc[municipio])
+                    if pd.notna(medias_razao.loc[municipio]) else float("inf"),
+                    normalize(municipio),
+                ),
+            )
+        else:
+            ordem_tabela_razao = sorted(pivo_cob.index, key=normalize)
+        pivo_cob = pivo_cob.reindex(ordem_tabela_razao)
+        pivo_cob.columns = [str(coluna) for coluna in pivo_cob.columns]
+        razao_regional = calcular_razao_regional(base)
+        nome_linha_regional = (
+            "Razão regional — 10ª CRS"
+            if cob["municipio"].nunique() == 11
+            else "Razão agregada — municípios selecionados"
+        )
+        tabela_cob = pivo_cob.reset_index().rename(columns={"municipio": "Município"})
+        linha_regional_csv = {"Município": nome_linha_regional}
+        linha_regional_csv.update({
+            coluna: razao_regional.get(int(coluna), float("nan"))
+            for coluna in pivo_cob.columns
+        })
+        tabela_cob_exportacao = pd.concat(
+            [tabela_cob, pd.DataFrame([linha_regional_csv])],
+            ignore_index=True,
+        )
+
+        html_heatmap = construir_heatmap_razao(
+            pivo_cob, linha_regional_csv, nome_linha_regional
+        )
+        st.markdown(html_heatmap, unsafe_allow_html=True)
+        st.download_button(
+            "⬇️ Exportar razão anual de exames (CSV)",
+            tabela_cob_exportacao.to_csv(index=False, sep=";", decimal=".").encode("utf-8-sig"),
+            file_name="siscan_razao_anual_exames_municipio_ano.csv",
+            mime="text/csv",
+            key="exportar_razao_anual_municipio_ano",
     )
 
 
