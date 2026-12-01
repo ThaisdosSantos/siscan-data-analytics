@@ -622,7 +622,6 @@ def renderizar_perfil_etario(groups: pd.DataFrame) -> None:
         "Os gráficos mostram **a distribuição dos exames por faixa etária** no "
         "recorte selecionado e como essa composição varia entre os municípios."
     )
-        )
 
     with st.expander("Ver tabela detalhada de exames por município e faixa etária"):
         export_table(agg, "siscan_faixa_etaria.csv")
@@ -655,7 +654,6 @@ def renderizar_cabecalho_evolucao() -> None:
         '<h2 class="q3-section-title"><span class="q3-section-index">02</span>'
         'Evolução da produção</h2>', unsafe_allow_html=True,
     )
-        )
 
 
 def renderizar_evolucao_anual(cob: pd.DataFrame) -> None:
@@ -677,6 +675,7 @@ def renderizar_evolucao_anual(cob: pd.DataFrame) -> None:
                     "descendentes, redução. A quantidade de exames não equivale ao "
                     "número de mulheres distintas rastreadas. A tabela seguinte relaciona "
                     "essa produção à população feminina do Censo IBGE 2022."
+                )
         municipios_cob = sorted(cob["municipio"].dropna().unique(), key=normalize)
         anos_cob = sorted(cob["ano"].unique().tolist())
 
@@ -793,7 +792,7 @@ def renderizar_evolucao_anual(cob: pd.DataFrame) -> None:
             height=fig_cob.layout.height,
             min_chart_width=820,
             export_fig=export_cob,
-    )
+        )
 
 
 def cor_heatmap_razao(valor: float) -> tuple[str, str]:
@@ -942,7 +941,7 @@ def renderizar_tabela_razao(cob: pd.DataFrame, base: pd.DataFrame) -> None:
             file_name="siscan_razao_anual_exames_municipio_ano.csv",
             mime="text/csv",
             key="exportar_razao_anual_municipio_ano",
-    )
+        )
 
 
 def renderizar_nota_consolidada(
