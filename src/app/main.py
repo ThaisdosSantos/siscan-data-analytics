@@ -88,7 +88,7 @@ ESTILOS_EXECUTIVOS = """
     font-family:Manrope,Arial,sans-serif!important;
     font-size:.9rem!important;line-height:1.55!important;
     color:#40566B!important;font-weight:400!important;
-    padding:0 0 12px;margin:0;
+    padding:0 0 12px;margin:-8px 0 0;
     background:transparent;border:0;
     overflow-wrap:break-word;
 }
