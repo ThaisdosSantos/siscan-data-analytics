@@ -640,8 +640,15 @@ def apply_custom_css():
       content:"✓"!important;background:#EE5325!important;border-color:#EE5325!important;
     }
     [data-testid="stSidebar"] .st-key-siscan_city_scroll [data-testid="stButton"] button:hover{
-      background:#254e6e!important;border-color:#537e9b!important;
+      background:#EAF5FB!important;border-color:#B7D5E7!important;color:#123A5A!important;
     }
+    [data-testid="stSidebar"] .st-key-siscan_city_scroll [data-testid="stButton"] button:hover p{
+      color:#123A5A!important;
+    }
+    [data-testid="stSidebar"] .st-key-siscan_city_scroll [data-testid="stButton"] button:is([kind="primary"],[data-testid="stBaseButton-primary"]):hover{
+      background:#C34419!important;border-color:#C34419!important;color:#fff!important;
+    }
+    [data-testid="stSidebar"] .st-key-siscan_city_scroll [data-testid="stButton"] button:is([kind="primary"],[data-testid="stBaseButton-primary"]):hover p{color:#fff!important;}
     [data-testid="stSidebar"] .st-key-siscan_city_scroll [data-testid="stButton"] button:focus-visible{
       outline:2px solid #5aaee0!important;outline-offset:1px!important;
     }
