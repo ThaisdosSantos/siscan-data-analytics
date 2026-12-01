@@ -233,7 +233,7 @@ def renderizar_panorama(df: pd.DataFrame) -> None:
         ("Proporção operacional", fmt_pct(pct(num, den)) if pd.notna(den) and den > 0 else "N/D"),
         ("Exames válidos (denominador)", fmt_num(den) if pd.notna(den) else "N/D"),
     ])
-    with st.expander("ℹ️ Como é calculada a proporção operacional?", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como é calculada a proporção operacional? · 1", use_container_width=False):
         st.markdown(
             "**Fórmula:** (soma de exames alterados ÷ soma dos exames válidos) × 100. "
             "Somamos primeiro numeradores e denominadores dos municípios, anos e "
@@ -256,7 +256,7 @@ def renderizar_proporcao_etaria(df: pd.DataFrame) -> None:
         "Compara a **proporção de exames citopatológicos alterados** nos grupos "
         "etários de menores de 25 anos, 25–64 anos e 65 anos ou mais."
     )
-    with st.expander("ℹ️ Como interpretar a proporção por grupo etário", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a proporção por grupo etário · 2", use_container_width=False):
         st.markdown(
             "**Eixo horizontal:** grupos etários. **Eixo vertical:** proporção de "
             "exames alterados (%). Cada barra mostra quantos exames tiveram "
@@ -329,7 +329,7 @@ def renderizar_evolucao_municipal(df: pd.DataFrame) -> None:
         "Mostra a **evolução anual do total de exames alterados em cada município**, "
         "considerando os grupos etários disponíveis no recorte selecionado."
     )
-    with st.expander("ℹ️ Como interpretar a evolução anual por município", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual por município · 3", use_container_width=False):
         st.markdown(
             "Cada painel representa um município. No **eixo horizontal** estão "
             "os anos e no **vertical**, a quantidade anual de exames alterados. "
@@ -470,7 +470,7 @@ def renderizar_evolucao_por_grupo(df: pd.DataFrame) -> None:
         "Apresenta a **quantidade anual de exames alterados por município**, "
         "com linhas separadas para os três grupos etários no período selecionado."
     )
-    with st.expander("ℹ️ Como interpretar a evolução anual por grupo etário", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual por grupo etário · 4", use_container_width=False):
         st.markdown(
             "Cada painel corresponde a um **município**. **Eixo horizontal:** "
             "anos selecionados. **Eixo vertical:** quantidade de exames alterados. "
@@ -735,7 +735,7 @@ def renderizar_matriz_territorial(df: pd.DataFrame) -> None:
             "Compara a **proporção de exames alterados por município e grupo etário**. "
             "Tons mais escuros indicam percentuais maiores no recorte selecionado."
         )
-        with st.expander("ℹ️ Como interpretar a matriz territorial", expanded=False):
+        with st.popover("ⓘ Como ler", help="Como interpretar a matriz territorial · 5", use_container_width=False):
             st.markdown(
                 "Cada **linha** corresponde a um município e cada **coluna**, "
                 "a um grupo etário. A célula apresenta a **proporção (%) de exames "
@@ -911,7 +911,7 @@ def renderizar_composicao_municipal(cat_anual: pd.DataFrame) -> None:
         "e **qual a participação de cada categoria no total de alterados** "
         "de cada município, conforme os filtros selecionados."
     )
-    with st.expander("ℹ️ Como interpretar a composição por município", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a composição por município · 6", use_container_width=False):
         st.markdown(
             "**Como ler:** cada **linha** representa um município e cada "
             "**coluna**, uma categoria citopatológica. As cores mais escuras "
@@ -1106,7 +1106,7 @@ def renderizar_categorias_anuais() -> None:
         "Mostra as **quantidades de registros por categoria citopatológica** "
         "ao longo dos anos e municípios selecionados."
     )
-    with st.expander("ℹ️ Como interpretar a composição anual", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a composição anual · 7", use_container_width=False):
         st.markdown(
             "Cada barra representa um ano e suas cores representam as categorias. "
             "A altura mostra **quantidades absolutas**, não taxas entre exames válidos. "
@@ -1228,7 +1228,7 @@ def renderizar_categorias_por_faixa() -> None:
         "Compara a **distribuição dos registros de cada categoria** entre "
         "os grupos etários no consolidado de 2020–2025."
     )
-    with st.expander("ℹ️ Como interpretar a distribuição por faixa etária", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a distribuição por faixa etária · 8", use_container_width=False):
         st.markdown(
             "Cada barra corresponde a uma categoria e os segmentos representam "
             "a participação de cada grupo etário **dentro daquela categoria**. "
