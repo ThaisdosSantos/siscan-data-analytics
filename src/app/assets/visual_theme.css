@@ -409,3 +409,17 @@ h1,h2,h3,h4,.pet-hero-title,.exec-title,.exec-card-title,
 @media(max-width:600px){
  [data-testid="stMain"] [class*="st-key-chart_card_"]{padding:14px!important}
 }
+
+/* Contraste explícito do texto dos anos em todos os estados. */
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pills"],[aria-pressed="false"]) {
+ background:#FFFFFF!important;border:1px solid #D8E5EF!important;color:#123A5A!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pills"],[aria-pressed="false"]) :is(p,span,div) {
+ color:#123A5A!important;-webkit-text-fill-color:#123A5A!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pillsActive"],[aria-pressed="true"]) {
+ background:#FDEEE8!important;border:1px solid #E45221!important;color:#123A5A!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel button:is([data-testid="stBaseButton-pillsActive"],[aria-pressed="true"]) :is(p,span,div) {
+ color:#123A5A!important;-webkit-text-fill-color:#123A5A!important;
+}
