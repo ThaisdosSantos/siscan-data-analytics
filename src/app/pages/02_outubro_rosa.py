@@ -1161,6 +1161,7 @@ def renderizar_perfil_municipal() -> None:
         "Base fixa · setembro–dezembro de 2020–2025",
         "A tabela Gold deste cruzamento não contém ano ou mês. Exige os seis anos "
         "selecionados e respeita o filtro de municípios; não representa somente outubro.",
+    )
     with st.container(key="chart_card_outubro_perfil_municipal", border=True):
         title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
         with title_col:
@@ -1178,7 +1179,6 @@ def renderizar_perfil_municipal() -> None:
                         "nem permite avaliar exclusivamente o mês de outubro, pois "
                         "os dados estão consolidados para todo o período."
                     )
-        )
         st.markdown(
             "Mostra como os exames citopatológicos se distribuem entre os grupos "
             "etários em cada município, com destaque para a **população-alvo "
