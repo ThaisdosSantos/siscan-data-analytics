@@ -558,188 +558,197 @@ def renderizar_producao_mensal(mensal: pd.DataFrame, anuais: pd.DataFrame) -> No
     """Exibe cartões e barras mensais para os municípios selecionados."""
     anos = sorted(mensal["ano"].unique().tolist())
     section("01", "Produção mensal · setembro a dezembro")
-    st.markdown(
-        "Compare os exames registrados em cada mês, por ano, considerando "
-        "os municípios selecionados."
-    )
-    chart_help(
-        "Os indicadores apresentam a média de exames registrados em setembro "
-        "e outubro nos anos selecionados. A variação percentual média considera "
-        "o aumento ou a redução de outubro em relação a setembro de cada ano, "
-        "atribuindo o mesmo peso a todos os anos. O desvio padrão amostral "
-        "indica quanto os resultados oscilam em torno da média. "
-        "**Cálculo anual:** (Outubro − Setembro) ÷ Setembro × 100.",
-        chave="producao",
-    )
-    renderizar_estatisticas_anuais(anuais)
-    if len(anuais) < len(data_loader.selected_years()):
-        st.caption(
-            "Somente anos com ambos os meses disponíveis em todos os municípios "
-            "selecionados e base positiva em setembro entram nos cartões. "
-            "O gráfico mensal mantém todos os registros disponíveis."
+    with st.container(key="chart_card_outubro_producao", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.markdown("### Produção mensal por ano")
+        with help_col:
+            chart_help(
+                "Os indicadores apresentam a média de exames registrados em setembro "
+                "e outubro nos anos selecionados. A variação percentual média considera "
+                "o aumento ou a redução de outubro em relação a setembro de cada ano, "
+                "atribuindo o mesmo peso a todos os anos. O desvio padrão amostral "
+                "indica quanto os resultados oscilam em torno da média. "
+                "**Cálculo anual:** (Outubro − Setembro) ÷ Setembro × 100.",
+                chave="producao",
+            )
+        st.markdown(
+            "Compare os exames registrados em cada mês, por ano, considerando "
+            "os municípios selecionados."
         )
-    fig = px.bar(
-        mensal, x="ano_texto", y="quantidade", color="Mês",
-        barmode="group", color_discrete_map=CORES_MESES,
-        category_orders={"Mês": ORDEM_MESES, "ano_texto": [str(a) for a in anos]},
-        labels={"ano_texto": "Ano", "quantidade": "Exames registrados"},
-    )
-    fig.update_traces(
-        hovertemplate="Ano: %{x}<br>Exames registrados: %{y:,.0f}"
-        "<extra>%{fullData.name}</extra>"
-    )
-    fig.update_layout(
-        bargap=0.23, bargroupgap=0.07,
-        legend=dict(orientation="v", x=1.02, xanchor="left", y=1, yanchor="top"),
-    )
-    fig.update_xaxes(title_text="Ano", showgrid=False)
-    fig.update_yaxes(title_text="Quantidade de exames", tickformat=",d")
-    download_plot(
-        fig, "outubro_rosa_producao_mensal_por_ano.png",
-        altura=440, largura=1550, margem_superior=100,
-        rotulos_exportacao="quantidade_vertical",
-        titulo_exportacao="Outubro Rosa — Produção mensal por ano",
-    )
+        renderizar_estatisticas_anuais(anuais)
+        if len(anuais) < len(data_loader.selected_years()):
+            st.caption(
+                "Somente anos com ambos os meses disponíveis em todos os municípios "
+                "selecionados e base positiva em setembro entram nos cartões. "
+                "O gráfico mensal mantém todos os registros disponíveis."
+            )
+        fig = px.bar(
+            mensal, x="ano_texto", y="quantidade", color="Mês",
+            barmode="group", color_discrete_map=CORES_MESES,
+            category_orders={"Mês": ORDEM_MESES, "ano_texto": [str(a) for a in anos]},
+            labels={"ano_texto": "Ano", "quantidade": "Exames registrados"},
+        )
+        fig.update_traces(
+            hovertemplate="Ano: %{x}<br>Exames registrados: %{y:,.0f}"
+            "<extra>%{fullData.name}</extra>"
+        )
+        fig.update_layout(
+            bargap=0.23, bargroupgap=0.07,
+            legend=dict(orientation="v", x=1.02, xanchor="left", y=1, yanchor="top"),
+        )
+        fig.update_xaxes(title_text="Ano", showgrid=False)
+        fig.update_yaxes(title_text="Quantidade de exames", tickformat=",d")
+        download_plot(
+            fig, "outubro_rosa_producao_mensal_por_ano.png",
+            altura=440, largura=1550, margem_superior=100,
+            rotulos_exportacao="quantidade_vertical",
+            titulo_exportacao="Outubro Rosa — Produção mensal por ano",
+        )
 
 
 def renderizar_comparacao_municipal(dados: pd.DataFrame) -> None:
     """Exibe a comparação acumulada usando somente pares completos."""
-    st.markdown("### Comparação municipal · setembro × outubro")
-    st.markdown(
-        "Veja quais municípios registraram aumento ou redução de exames em "
-        "outubro, comparando apenas anos com setembro e outubro disponíveis."
-    )
+    with st.container(key="chart_card_outubro_comparacao", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.markdown("### Comparação municipal · setembro × outubro")
+        with help_col:
+            with st.container(key="outubro_ajuda_variacao"):
+                with st.popover("ⓘ Como ler", help="Como interpretar · 2", use_container_width=False):
+                    st.markdown(
+                        "**Como interpretar:** este indicador compara o total de exames de "
+                        "setembro com o total de outubro nos anos selecionados. Para cada "
+                        "município, entram apenas os anos com registros nos dois meses.\n\n"
+                        "**Cálculo:** (total de outubro − total de setembro) ÷ "
+                        "total de setembro × 100.\n\n"
+                        "O resultado é a **variação percentual dos totais de setembro e outubro**, "
+                        "não a média simples das variações de cada ano. "
+                        "Valores positivos indicam aumento e negativos indicam redução "
+                        "na quantidade de exames. Essa comparação não demonstra que "
+                        "as mudanças foram causadas pela campanha Outubro Rosa."
+                    )
+        st.markdown(
+            "Veja quais municípios registraram aumento ou redução de exames em "
+            "outubro, comparando apenas anos com setembro e outubro disponíveis."
+        )
 
-    pares_municipais = calcular_pares_municipais(dados)
+        pares_municipais = calcular_pares_municipais(dados)
 
-    with st.container(key="outubro_ajuda_variacao"):
-        with st.popover("ⓘ Como ler", help="Como interpretar · 2", use_container_width=False):
-            st.markdown(
-                "**Como interpretar:** este indicador compara o total de exames de "
-                "setembro com o total de outubro nos anos selecionados. Para cada "
-                "município, entram apenas os anos com registros nos dois meses.\n\n"
-                "**Cálculo:** (total de outubro − total de setembro) ÷ "
-                "total de setembro × 100.\n\n"
-                "O resultado é a **variação percentual dos totais de setembro e outubro**, "
-                "não a média simples das variações de cada ano. "
-                "Valores positivos indicam aumento e negativos indicam redução "
-                "na quantidade de exames. Essa comparação não demonstra que "
-                "as mudanças foram causadas pela campanha Outubro Rosa."
+
+        with st.container(key="outubro_variacao_sort_panel"):
+            ordenacao = st.selectbox(
+                "Ordenar por", ["A–Z", "Maior para menor"],
+                index=0, key="outubro_rosa_ordenacao",
+                help="Maior para menor considera a variação percentual dos totais "
+                     "de setembro e outubro nos anos pareados.",
+            )
+        municipios_validos = pares_municipais.dropna(
+            subset=["Variação (%)"]
+        ).copy()
+        if ordenacao == "Maior para menor":
+            municipios_validos = municipios_validos.sort_values(
+                ["Variação (%)", "Município"], ascending=[False, True],
+                kind="stable",
+            )
+        else:
+            municipios_validos = municipios_validos.sort_values(
+                "Município", key=lambda nomes: nomes.str.casefold(),
+                kind="stable",
             )
 
-    with st.container(key="outubro_variacao_sort_panel"):
-        ordenacao = st.selectbox(
-            "Ordenar por", ["A–Z", "Maior para menor"],
-            index=0, key="outubro_rosa_ordenacao",
-            help="Maior para menor considera a variação percentual dos totais "
-                 "de setembro e outubro nos anos pareados.",
-        )
-    municipios_validos = pares_municipais.dropna(
-        subset=["Variação (%)"]
-    ).copy()
-    if ordenacao == "Maior para menor":
-        municipios_validos = municipios_validos.sort_values(
-            ["Variação (%)", "Município"], ascending=[False, True],
-            kind="stable",
-        )
-    else:
-        municipios_validos = municipios_validos.sort_values(
-            "Município", key=lambda nomes: nomes.str.casefold(),
-            kind="stable",
-        )
+        if municipios_validos.empty:
+            st.info("Não há pares setembro–outubro com setembro maior que zero "
+                    "para os filtros selecionados.")
+        else:
+            municipios_validos["Situação"] = municipios_validos["Variação (%)"].map(
+                lambda valor: "Redução" if valor < 0 else "Aumento ou estabilidade"
+            )
+            municipios_validos["Variação formatada"] = municipios_validos[
+                "Variação (%)"
+            ].map(lambda valor: f"{valor:+.2f}%")
+            municipios_validos["Diferença formatada"] = municipios_validos[
+                "Diferença absoluta"
+            ].map(lambda valor: f"{valor:+,.0f}".replace(",", "."))
+            municipios_validos["Setembro formatado"] = municipios_validos[
+                "Setembro"
+            ].map(lambda valor: f"{valor:,.0f}".replace(",", "."))
+            municipios_validos["Outubro formatado"] = municipios_validos[
+                "Outubro"
+            ].map(lambda valor: f"{valor:,.0f}".replace(",", "."))
 
-    if municipios_validos.empty:
-        st.info("Não há pares setembro–outubro com setembro maior que zero "
-                "para os filtros selecionados.")
-    else:
-        municipios_validos["Situação"] = municipios_validos["Variação (%)"].map(
-            lambda valor: "Redução" if valor < 0 else "Aumento ou estabilidade"
-        )
-        municipios_validos["Variação formatada"] = municipios_validos[
-            "Variação (%)"
-        ].map(lambda valor: f"{valor:+.2f}%")
-        municipios_validos["Diferença formatada"] = municipios_validos[
-            "Diferença absoluta"
-        ].map(lambda valor: f"{valor:+,.0f}".replace(",", "."))
-        municipios_validos["Setembro formatado"] = municipios_validos[
-            "Setembro"
-        ].map(lambda valor: f"{valor:,.0f}".replace(",", "."))
-        municipios_validos["Outubro formatado"] = municipios_validos[
-            "Outubro"
-        ].map(lambda valor: f"{valor:,.0f}".replace(",", "."))
+            fig_mun = px.bar(
+                municipios_validos, x="Variação (%)", y="Município",
+                color="Situação", orientation="h",
+                color_discrete_map={
+                    "Redução": "#B53A27",
+                    "Aumento ou estabilidade": "#218B65",
+                },
+                custom_data=[
+                    "Setembro formatado", "Outubro formatado",
+                    "Diferença formatada", "Variação formatada", "Anos pareados",
+                ],
+            )
+            fig_mun.update_yaxes(
+                categoryorder="array",
+                categoryarray=list(reversed(municipios_validos["Município"].tolist())),
+                automargin=True,
+            )
+            menor_variacao = min(
+                0.0, float(municipios_validos["Variação (%)"].min())
+            )
+            maior_variacao = max(
+                0.0, float(municipios_validos["Variação (%)"].max())
+            )
+            margem_rotulos = max(
+                4.0, max(abs(menor_variacao), abs(maior_variacao)) * 0.11
+            )
+            fig_mun.update_xaxes(
+                ticksuffix="%", tickformat=".2f",
+                zeroline=True, zerolinecolor=NAVY, zerolinewidth=2,
+                range=[
+                    menor_variacao - margem_rotulos,
+                    maior_variacao + margem_rotulos,
+                ],
+            )
+            fig_mun.update_traces(
+                hovertemplate="<b>%{y}</b>"
+                "<br>Setembro (acumulado): %{customdata[0]} exames"
+                "<br>Outubro (acumulado): %{customdata[1]} exames"
+                "<br>Diferença absoluta: %{customdata[2]} exames"
+                "<br>Variação percentual dos totais de setembro e outubro: %{customdata[3]}"
+                "<br>Anos com ambos os meses: %{customdata[4]}"
+                "<extra></extra>"
+            )
+            fig_mun.update_layout(showlegend=False, bargap=0.32)
+            download_plot(
+                fig_mun, "outubro_rosa_variacao_acumulada_pares_completos.png",
+                altura=max(460, 42 * len(municipios_validos) + 110),
+                largura=1600,
+                rotulos_exportacao="variacao_horizontal",
+                titulo_exportacao=(
+                    "Outubro Rosa — Variação setembro × outubro por município (%)"
+                ),
+            )
 
-        fig_mun = px.bar(
-            municipios_validos, x="Variação (%)", y="Município",
-            color="Situação", orientation="h",
-            color_discrete_map={
-                "Redução": "#B53A27",
-                "Aumento ou estabilidade": "#218B65",
-            },
-            custom_data=[
-                "Setembro formatado", "Outubro formatado",
-                "Diferença formatada", "Variação formatada", "Anos pareados",
-            ],
-        )
-        fig_mun.update_yaxes(
-            categoryorder="array",
-            categoryarray=list(reversed(municipios_validos["Município"].tolist())),
-            automargin=True,
-        )
-        menor_variacao = min(
-            0.0, float(municipios_validos["Variação (%)"].min())
-        )
-        maior_variacao = max(
-            0.0, float(municipios_validos["Variação (%)"].max())
-        )
-        margem_rotulos = max(
-            4.0, max(abs(menor_variacao), abs(maior_variacao)) * 0.11
-        )
-        fig_mun.update_xaxes(
-            ticksuffix="%", tickformat=".2f",
-            zeroline=True, zerolinecolor=NAVY, zerolinewidth=2,
-            range=[
-                menor_variacao - margem_rotulos,
-                maior_variacao + margem_rotulos,
-            ],
-        )
-        fig_mun.update_traces(
-            hovertemplate="<b>%{y}</b>"
-            "<br>Setembro (acumulado): %{customdata[0]} exames"
-            "<br>Outubro (acumulado): %{customdata[1]} exames"
-            "<br>Diferença absoluta: %{customdata[2]} exames"
-            "<br>Variação percentual dos totais de setembro e outubro: %{customdata[3]}"
-            "<br>Anos com ambos os meses: %{customdata[4]}"
-            "<extra></extra>"
-        )
-        fig_mun.update_layout(showlegend=False, bargap=0.32)
-        download_plot(
-            fig_mun, "outubro_rosa_variacao_acumulada_pares_completos.png",
-            altura=max(460, 42 * len(municipios_validos) + 110),
-            largura=1600,
-            rotulos_exportacao="variacao_horizontal",
-            titulo_exportacao=(
-                "Outubro Rosa — Variação setembro × outubro por município (%)"
-            ),
-        )
-
-    municipios_ativos = set(dados["municipio"].unique())
-    municipios_validos_set = set(municipios_validos["Município"])
-    sem_base = sorted(municipios_ativos - municipios_validos_set)
-    if sem_base:
-        st.caption(
-            "Sem percentual calculável (pares ausentes ou setembro acumulado "
-            "igual a zero): " + ", ".join(sem_base) + "."
-        )
-    anos_selecionados = len(data_loader.selected_years())
-    menos_anos = pares_municipais.loc[
-        pares_municipais["Anos pareados"] < anos_selecionados
-    ]
-    if not menos_anos.empty:
-        st.caption(
-            "Disponibilidade: para alguns municípios, o cálculo utiliza "
-            "menos anos que os selecionados porque faltam registros em "
-            "setembro ou outubro. Confira a quantidade de anos no tooltip."
-        )
+        municipios_ativos = set(dados["municipio"].unique())
+        municipios_validos_set = set(municipios_validos["Município"])
+        sem_base = sorted(municipios_ativos - municipios_validos_set)
+        if sem_base:
+            st.caption(
+                "Sem percentual calculável (pares ausentes ou setembro acumulado "
+                "igual a zero): " + ", ".join(sem_base) + "."
+            )
+        anos_selecionados = len(data_loader.selected_years())
+        menos_anos = pares_municipais.loc[
+            pares_municipais["Anos pareados"] < anos_selecionados
+        ]
+        if not menos_anos.empty:
+            st.caption(
+                "Disponibilidade: para alguns municípios, o cálculo utiliza "
+                "menos anos que os selecionados porque faltam registros em "
+                "setembro ou outubro. Confira a quantidade de anos no tooltip."
+            )
 
 
 def renderizar_indicadores_etarios(mensal_etario_or: pd.DataFrame) -> None:
@@ -955,78 +964,83 @@ def renderizar_tabela_etaria_mensal(mensal_etario_or: pd.DataFrame) -> None:
 
 def renderizar_perfil_mensal(periodo: str) -> None:
     """Consulta a base regional somente quando os 11 municípios estão ativos."""
-    section("02", "Faixa etária · participação na população-alvo")
-    st.markdown(
-        f"Exames de **25 a 64 anos** entre setembro e dezembro de **{periodo}**."
-    )
-    st.caption(
-        "ℹ️ **Limitação dos dados:** o cruzamento mensal por idade é regional "
-        "(11 municípios juntos) e não permite análise individual por município."
-    )
-    chart_help(
-        "**Exames (set.–dez.):** quantidade registrada na faixa de 25 a 64 anos.\n\n"
-        "**Participação (set.–dez.):** percentual desses exames entre todos os "
-        "exames com idade identificada.\n\n"
-        "**Outubro × setembro:** diferença da participação entre os meses, "
-        "em **pontos percentuais (p.p.)**, não variação na quantidade.\n\n"
-        "**Base:** somente exames com idade classificável dos 11 municípios. "
-        "O dado mensal por idade é regional, sem filtro individual por município; "
-        "não representa mulheres distintas.",
-        chave="etaria",
-    )
-    todos_municipios_or = set(data_loader.MUNICIPIOS.values())
-    municipios_selecionados_or = set(
-        st.session_state.get("city_preference", list(todos_municipios_or))
-    )
-    if municipios_selecionados_or != todos_municipios_or:
-        st.info(
-            "O cruzamento mensal por idade está disponível apenas para os "
-            "**11 municípios juntos**. A Gold mensal não possui município; "
-            "selecione todos os municípios no filtro lateral para visualizar "
-            "o gráfico sem misturar recortes diferentes."
+    with st.container(key="chart_card_outubro_perfil_mensal", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.markdown("### Participação da população-alvo")
+        with help_col:
+            chart_help(
+                "**Exames (set.–dez.):** quantidade registrada na faixa de 25 a 64 anos.\n\n"
+                "**Participação (set.–dez.):** percentual desses exames entre todos os "
+                "exames com idade identificada.\n\n"
+                "**Outubro × setembro:** diferença da participação entre os meses, "
+                "em **pontos percentuais (p.p.)**, não variação na quantidade.\n\n"
+                "**Base:** somente exames com idade classificável dos 11 municípios. "
+                "O dado mensal por idade é regional, sem filtro individual por município; "
+                "não representa mulheres distintas.",
+                chave="etaria",
+            )
+        section("02", "Faixa etária · participação na população-alvo")
+        st.markdown(
+            f"Exames de **25 a 64 anos** entre setembro e dezembro de **{periodo}**."
         )
-    else:
-        try:
-            mensal_etario_or = data_loader.load_table(
-                "outubro_mensal_grupo_etario", data_loader.selected_source()
+        st.caption(
+            "ℹ️ **Limitação dos dados:** o cruzamento mensal por idade é regional "
+            "(11 municípios juntos) e não permite análise individual por município."
+        )
+        todos_municipios_or = set(data_loader.MUNICIPIOS.values())
+        municipios_selecionados_or = set(
+            st.session_state.get("city_preference", list(todos_municipios_or))
+        )
+        if municipios_selecionados_or != todos_municipios_or:
+            st.info(
+                "O cruzamento mensal por idade está disponível apenas para os "
+                "**11 municípios juntos**. A Gold mensal não possui município; "
+                "selecione todos os municípios no filtro lateral para visualizar "
+                "o gráfico sem misturar recortes diferentes."
             )
-        except (ValueError, data_loader.GoldConsultaIndisponivel):
-            st.warning(
-                "A nova Gold mensal por faixa etária não está acessível. "
-                "Confirme a publicação da tabela "
-                "`fato_outubro_rosa_mensal_grupo_etario` e atualize o Streamlit."
-            )
-            mensal_etario_or = pd.DataFrame()
-
-        if not mensal_etario_or.empty and COLUNAS_MENSAL_ETARIO.issubset(
-            mensal_etario_or.columns
-        ):
-            mensal_etario_or = preparar_perfil_mensal(
-                mensal_etario_or, data_loader.selected_years()
-            )
-            if mensal_etario_or.empty:
-                st.info("Sem dados etários mensais para os anos selecionados.")
-            elif mensal_etario_or.duplicated(
-                ["ano", "mes_num", "Grupo"]
-            ).any():
-                st.error(
-                    "A tabela Gold contém competências/grupos duplicados. "
-                    "Revise a chave ano × mês × grupo antes de representar os valores."
-                )
-            else:
-                mensal_etario_or = calcular_participacao(
-                    rotular_competencias(mensal_etario_or), ["ano", "mes_num"]
-                )
-                renderizar_indicadores_etarios(mensal_etario_or)
-                renderizar_grafico_etario_mensal(mensal_etario_or)
-                renderizar_tabela_etaria_mensal(mensal_etario_or)
-        elif mensal_etario_or.empty:
-            st.info("Não há registros acessíveis na Gold mensal por grupo etário.")
         else:
-            st.warning(
-                "A Gold mensal por grupo etário não possui todas as colunas "
-                "necessárias para o gráfico."
-            )
+            try:
+                mensal_etario_or = data_loader.load_table(
+                    "outubro_mensal_grupo_etario", data_loader.selected_source()
+                )
+            except (ValueError, data_loader.GoldConsultaIndisponivel):
+                st.warning(
+                    "A nova Gold mensal por faixa etária não está acessível. "
+                    "Confirme a publicação da tabela "
+                    "`fato_outubro_rosa_mensal_grupo_etario` e atualize o Streamlit."
+                )
+                mensal_etario_or = pd.DataFrame()
+
+            if not mensal_etario_or.empty and COLUNAS_MENSAL_ETARIO.issubset(
+                mensal_etario_or.columns
+            ):
+                mensal_etario_or = preparar_perfil_mensal(
+                    mensal_etario_or, data_loader.selected_years()
+                )
+                if mensal_etario_or.empty:
+                    st.info("Sem dados etários mensais para os anos selecionados.")
+                elif mensal_etario_or.duplicated(
+                    ["ano", "mes_num", "Grupo"]
+                ).any():
+                    st.error(
+                        "A tabela Gold contém competências/grupos duplicados. "
+                        "Revise a chave ano × mês × grupo antes de representar os valores."
+                    )
+                else:
+                    mensal_etario_or = calcular_participacao(
+                        rotular_competencias(mensal_etario_or), ["ano", "mes_num"]
+                    )
+                    renderizar_indicadores_etarios(mensal_etario_or)
+                    renderizar_grafico_etario_mensal(mensal_etario_or)
+                    renderizar_tabela_etaria_mensal(mensal_etario_or)
+            elif mensal_etario_or.empty:
+                st.info("Não há registros acessíveis na Gold mensal por grupo etário.")
+            else:
+                st.warning(
+                    "A Gold mensal por grupo etário não possui todas as colunas "
+                    "necessárias para o gráfico."
+                )
 
 
 def renderizar_tabela_etaria_municipal(
@@ -1147,77 +1161,82 @@ def renderizar_perfil_municipal() -> None:
         "Base fixa · setembro–dezembro de 2020–2025",
         "A tabela Gold deste cruzamento não contém ano ou mês. Exige os seis anos "
         "selecionados e respeita o filtro de municípios; não representa somente outubro.",
-    )
-    st.markdown(
-        "Mostra como os exames citopatológicos se distribuem entre os grupos "
-        "etários em cada município, com destaque para a **população-alvo "
-        "de 25 a 64 anos**. Os resultados reúnem os registros de "
-        "**setembro a dezembro de 2020–2025**, sem distinção por ano ou mês."
-    )
-    with st.container(key="outubro_ajuda_perfil"):
-        with st.popover("ⓘ Como ler", help="Como interpretar · 3", use_container_width=False):
-            st.markdown(
-                "Cada barra representa **100% dos exames com idade identificada** "
-                "em um município. As cores indicam a participação de **menores "
-                "de 25 anos, 25–64 anos e 65 anos ou mais**. "
-                "Quanto maior a parcela de 25–64 anos, maior a participação "
-                "da população-alvo entre os exames registrados. "
-                "O gráfico **não mede quantas mulheres distintas foram atendidas** "
-                "nem permite avaliar exclusivamente o mês de outubro, pois "
-                "os dados estão consolidados para todo o período."
-            )
-
-    anos_ativos_q02 = set(data_loader.selected_years())
-    if anos_ativos_q02 != ANOS_CONSOLIDADOS:
-        st.info(
-            "Este cruzamento está disponível somente para o período completo "
-            "**2020–2025**. A tabela Gold consolidada não possui coluna de ano; "
-            "para visualizar o gráfico, selecione todos os anos no filtro lateral. "
-            "O filtro de municípios continua sendo respeitado."
+    with st.container(key="chart_card_outubro_perfil_municipal", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.markdown("### Distribuição etária por município")
+        with help_col:
+            with st.container(key="outubro_ajuda_perfil"):
+                with st.popover("ⓘ Como ler", help="Como interpretar · 3", use_container_width=False):
+                    st.markdown(
+                        "Cada barra representa **100% dos exames com idade identificada** "
+                        "em um município. As cores indicam a participação de **menores "
+                        "de 25 anos, 25–64 anos e 65 anos ou mais**. "
+                        "Quanto maior a parcela de 25–64 anos, maior a participação "
+                        "da população-alvo entre os exames registrados. "
+                        "O gráfico **não mede quantas mulheres distintas foram atendidas** "
+                        "nem permite avaliar exclusivamente o mês de outubro, pois "
+                        "os dados estão consolidados para todo o período."
+                    )
         )
-    else:
-        try:
-            perfil_or = filtered("outubro_grupo_etario")
-        except ValueError as exc:
-            if "Tabela não permitida" not in str(exc):
-                raise
-            st.warning(
-                "A versão do carregador de dados ainda não reconhece a tabela "
-                "do novo cruzamento etário. Atualize ou reinicie o aplicativo "
-                "no Streamlit Cloud para carregar o código mais recente."
-            )
-            perfil_or = pd.DataFrame()
-        except data_loader.GoldConsultaIndisponivel:
-            st.warning(
-                "Não foi possível consultar a tabela Gold "
-                "`fato_outubro_rosa_grupo_etario`. "
-                "Verifique a conexão, as permissões e a disponibilidade "
-                "da tabela no Databricks."
-            )
-            perfil_or = pd.DataFrame()
+        st.markdown(
+            "Mostra como os exames citopatológicos se distribuem entre os grupos "
+            "etários em cada município, com destaque para a **população-alvo "
+            "de 25 a 64 anos**. Os resultados reúnem os registros de "
+            "**setembro a dezembro de 2020–2025**, sem distinção por ano ou mês."
+        )
 
-        if perfil_or.empty:
+        anos_ativos_q02 = set(data_loader.selected_years())
+        if anos_ativos_q02 != ANOS_CONSOLIDADOS:
             st.info(
-                "O gráfico ficará disponível quando a fonte Gold do "
-                "perfil etário consolidado estiver acessível."
-            )
-        elif not COLUNAS_PERFIL_ETARIO.issubset(perfil_or.columns):
-            st.warning(
-                "A tabela Gold do perfil etário não possui todas as colunas "
-                "esperadas: município, grupo_etario e quantidade_exames."
+                "Este cruzamento está disponível somente para o período completo "
+                "**2020–2025**. A tabela Gold consolidada não possui coluna de ano; "
+                "para visualizar o gráfico, selecione todos os anos no filtro lateral. "
+                "O filtro de municípios continua sendo respeitado."
             )
         else:
-            perfil_or = preparar_perfil_etario(perfil_or, ["municipio"])
+            try:
+                perfil_or = filtered("outubro_grupo_etario")
+            except ValueError as exc:
+                if "Tabela não permitida" not in str(exc):
+                    raise
+                st.warning(
+                    "A versão do carregador de dados ainda não reconhece a tabela "
+                    "do novo cruzamento etário. Atualize ou reinicie o aplicativo "
+                    "no Streamlit Cloud para carregar o código mais recente."
+                )
+                perfil_or = pd.DataFrame()
+            except data_loader.GoldConsultaIndisponivel:
+                st.warning(
+                    "Não foi possível consultar a tabela Gold "
+                    "`fato_outubro_rosa_grupo_etario`. "
+                    "Verifique a conexão, as permissões e a disponibilidade "
+                    "da tabela no Databricks."
+                )
+                perfil_or = pd.DataFrame()
+
             if perfil_or.empty:
-                st.info("Não há dados etários válidos para os municípios selecionados.")
-            elif perfil_or.duplicated(["municipio", "Grupo"]).any():
-                st.error(
-                    "A Gold possui grupos etários duplicados por município. "
-                    "Verifique a integridade de "
-                    "`fato_outubro_rosa_grupo_etario`."
+                st.info(
+                    "O gráfico ficará disponível quando a fonte Gold do "
+                    "perfil etário consolidado estiver acessível."
+                )
+            elif not COLUNAS_PERFIL_ETARIO.issubset(perfil_or.columns):
+                st.warning(
+                    "A tabela Gold do perfil etário não possui todas as colunas "
+                    "esperadas: município, grupo_etario e quantidade_exames."
                 )
             else:
-                renderizar_grafico_etario_municipal(perfil_or)
+                perfil_or = preparar_perfil_etario(perfil_or, ["municipio"])
+                if perfil_or.empty:
+                    st.info("Não há dados etários válidos para os municípios selecionados.")
+                elif perfil_or.duplicated(["municipio", "Grupo"]).any():
+                    st.error(
+                        "A Gold possui grupos etários duplicados por município. "
+                        "Verifique a integridade de "
+                        "`fato_outubro_rosa_grupo_etario`."
+                    )
+                else:
+                    renderizar_grafico_etario_municipal(perfil_or)
 
 
 def renderizar_detalhamento(dados: pd.DataFrame, periodo: str) -> None:
