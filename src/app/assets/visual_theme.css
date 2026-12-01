@@ -338,3 +338,21 @@ h1,h2,h3,h4,.pet-hero-title,.exec-title,.exec-card-title,
 }
 [data-testid="stPopoverBody"]{background:#fff!important;color:#123A5A!important;max-width:min(460px,85vw)!important}
 @media(max-width:600px){[data-testid="stMain"] .block-container,[data-testid="stMainBlockContainer"]{padding:16px 12px 32px!important}}
+
+/* Anos: mesmo contraste dos municípios, inclusive nos estados nativos das pills. */
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel [data-testid="stPills"] button {
+  background:#fff!important;color:#123A5A!important;
+  border:1px solid #D8E5EF!important;border-radius:9px!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel [data-testid="stPills"] button * {
+  color:inherit!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel [data-testid="stPills"] button:hover {
+  background:#F5F9FC!important;color:#123A5A!important;border-color:#B7D5E7!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel [data-testid="stPills"] button:is([data-testid="stBaseButton-pillsActive"],[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"],[data-selected="true"]) {
+  background:#E45221!important;color:#fff!important;border-color:#E45221!important;
+}
+[data-testid="stSidebar"] .st-key-siscan_filter_panel .st-key-siscan_year_panel [data-testid="stPills"] button:focus-visible {
+  outline:2px solid #1F5F8B!important;outline-offset:2px;
+}
