@@ -242,7 +242,7 @@ def apply_custom_css():
       accent-color:#EE5325!important;
     }
     .st-key-siscan_filter_panel [data-testid="stCheckbox"] label:hover{
-      background:#295776;border-radius:7px;
+      background:#F5F9FC!important;border-radius:7px;
     }
     @media(max-width:480px){
       .st-key-siscan_filter_panel{padding:10px 8px;}
@@ -273,8 +273,8 @@ def apply_custom_css():
       width:100%!important;min-width:0!important;
       border-radius:999px!important;
       min-height:35px!important;padding:6px 3px!important;
-      background:#1d4262!important;border:1px solid #386584!important;
-      color:#9bb5c8!important;font-size:.77rem!important;
+      background:#FFFFFF!important;border:1px solid #D8E5EF!important;
+      color:#123A5A!important;font-size:.77rem!important;
       font-weight:650!important;box-shadow:none!important;
     }
     .st-key-siscan_filter_panel [data-testid="stPills"] button[aria-pressed="true"],
@@ -284,7 +284,7 @@ def apply_custom_css():
       color:white!important;
     }
     .st-key-siscan_filter_panel [data-testid="stPills"] button:hover{
-      border-color:#6a99b4!important;color:white!important;
+      border-color:#123A5A!important;color:#123A5A!important;
     }
     .st-key-siscan_filter_panel [data-testid="stPills"] button[aria-pressed="true"]:hover,
     .st-key-siscan_filter_panel [data-testid="stPills"] button[data-selected="true"]:hover{
@@ -301,7 +301,7 @@ def apply_custom_css():
       transition:border-color .15s,background .15s;
     }
     .st-key-siscan_filter_panel [data-testid="stCheckbox"] label:hover{
-      background:#255174!important;border-color:#5785a3!important;
+      background:#F5F9FC!important;border-color:#5785a3!important;
     }
     .st-key-siscan_filter_panel [data-testid="stCheckbox"] label:has(input:checked),
     .st-key-siscan_filter_panel [data-testid="stCheckbox"] label:has([aria-checked="true"]){
@@ -340,8 +340,8 @@ def apply_custom_css():
     }
     [data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button[data-testid="stBaseButton-pills"],
     [data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button[aria-pressed="false"] {
-        background:#1c4161!important;color:#a8bfd0!important;
-        border:1px solid #37617f!important;
+        background:#FFFFFF!important;color:#123A5A!important;
+        border:1px solid #D8E5EF!important;
     }
     [data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button[data-testid="stBaseButton-pillsActive"]:hover{
         background:#db491e!important;color:white!important;
@@ -459,8 +459,8 @@ def apply_custom_css():
       width:100%!important;min-width:0!important;min-height:33px!important;
       padding:5px 2px!important;border-radius:999px!important;
       font:650 11px Manrope,Arial,sans-serif!important;
-      background:#1d4160!important;color:#7b9ab1!important;
-      border:1px solid #315977!important;box-shadow:none!important;
+      background:#FFFFFF!important;color:#123A5A!important;
+      border:1px solid #D8E5EF!important;box-shadow:none!important;
     }
     [data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button[data-testid="stBaseButton-pillsActive"],
     [data-testid="stSidebar"] .st-key-siscan_filter_panel [data-testid="stPills"] button[aria-pressed="true"]{
@@ -528,7 +528,7 @@ def apply_custom_css():
       cursor:pointer!important;transition:background .15s,border-color .15s!important;
     }
     [data-testid="stSidebar"] .st-key-siscan_city_scroll [data-testid="stCheckbox"] label:hover{
-      background:#244e70!important;border-color:#4c7b9b!important;
+      background:#F5F9FC!important;border-color:#4c7b9b!important;
     }
     [data-testid="stSidebar"] .st-key-siscan_city_scroll [data-testid="stCheckbox"] label p{
       font-size:12px!important;line-height:1.35!important;
