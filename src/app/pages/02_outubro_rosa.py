@@ -265,7 +265,7 @@ def download_plot(
 def chart_help(message: str, chave: str) -> None:
     """Exibe a orientação metodológica em painel recolhível."""
     with st.container(key=f"outubro_ajuda_{chave}"):
-        with st.expander("ℹ️ Como interpretar", expanded=False):
+        with st.popover("ⓘ Como ler", help="Como interpretar · 1", use_container_width=False):
             st.markdown(message)
 
 
@@ -613,7 +613,7 @@ def renderizar_comparacao_municipal(dados: pd.DataFrame) -> None:
     pares_municipais = calcular_pares_municipais(dados)
 
     with st.container(key="outubro_ajuda_variacao"):
-        with st.expander("ℹ️ Como interpretar", expanded=False):
+        with st.popover("ⓘ Como ler", help="Como interpretar · 2", use_container_width=False):
             st.markdown(
                 "**Como interpretar:** este indicador compara o total de exames de "
                 "setembro com o total de outubro nos anos selecionados. Para cada "
@@ -1155,7 +1155,7 @@ def renderizar_perfil_municipal() -> None:
         "**setembro a dezembro de 2020–2025**, sem distinção por ano ou mês."
     )
     with st.container(key="outubro_ajuda_perfil"):
-        with st.expander("ℹ️ Como interpretar", expanded=False):
+        with st.popover("ⓘ Como ler", help="Como interpretar · 3", use_container_width=False):
             st.markdown(
                 "Cada barra representa **100% dos exames com idade identificada** "
                 "em um município. As cores indicam a participação de **menores "
