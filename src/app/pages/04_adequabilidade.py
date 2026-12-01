@@ -199,7 +199,7 @@ def renderizar_perfil(dados: pd.DataFrame) -> None:
 
 def renderizar_guia_categorias() -> None:
     """Apresenta as definições de adequabilidade e a referência metodológica."""
-    with st.expander("ℹ️ Entenda as categorias de adequabilidade", expanded=False):
+    with st.popover("ⓘ Como ler", help="Entenda as categorias de adequabilidade · 1", use_container_width=False):
         st.markdown(
             """
         <style>
@@ -274,7 +274,7 @@ def renderizar_evolucao_anual(dados: pd.DataFrame) -> None:
             "Mostra **quantas amostras insatisfatórias e rejeitadas foram registradas "
             "em cada ano**, permitindo acompanhar mudanças no volume dessas categorias."
         )
-        with st.expander("ℹ️ Como interpretar a evolução anual da adequabilidade", expanded=False):
+        with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual da adequabilidade · 2", use_container_width=False):
             st.markdown(
                 "**Eixo horizontal:** anos selecionados. **Eixo vertical:** "
                 "quantidade de amostras. A linha **laranja** representa "
@@ -335,7 +335,7 @@ def renderizar_comparacao_municipal(dados: pd.DataFrame) -> None:
         "Compara a **quantidade e a proporção de amostras insatisfatórias e "
         "rejeitadas** entre os municípios do período selecionado."
     )
-    with st.expander("ℹ️ Como interpretar a tabela municipal", expanded=False):
+    with st.popover("ⓘ Como ler", help="Como interpretar a tabela municipal · 3", use_container_width=False):
         st.markdown(
             "**Satisfatória, insatisfatória e rejeitada:** contagens de amostras "
             "em cada categoria. **Total:** soma dessas categorias no município. "
