@@ -385,3 +385,27 @@ h1,h2,h3,h4,.pet-hero-title,.exec-title,.exec-card-title,
     padding-top:0!important;
   }
 }
+
+/* Cartões analíticos: cabeçalho, ajuda, visualização e notas no mesmo bloco. */
+[data-testid="stMain"] [class*="st-key-chart_card_"] {
+ background:#fff!important;border:1px solid #E2EBF2!important;
+ border-radius:18px!important;padding:20px 22px!important;
+ box-shadow:0 8px 22px -20px rgba(18,58,90,.35)!important;
+}
+[data-testid="stMain"] [class*="st-key-chart_card_"] [data-testid="stPlotlyChart"],
+[data-testid="stMain"] [class*="st-key-chart_card_"] .pet-table-scroller{
+ border:0!important;box-shadow:none!important;padding:0!important;background:#fff!important;
+}
+[data-testid="stMain"] [class*="st-key-chart_card_"] [data-testid="stHeading"] h3,
+[data-testid="stMain"] [class*="st-key-chart_card_"] [data-testid="stHeading"] h4{
+ font-size:18px!important;line-height:1.4!important;margin:0!important;
+}
+[data-testid="stMain"] [class*="st-key-chart_card_"] [data-testid="stPopover"]{
+ display:flex!important;justify-content:flex-end!important;
+}
+[data-testid="stMain"] [class*="st-key-chart_card_"] [data-testid="stPopover"] button{
+ margin-left:auto!important;white-space:nowrap!important;
+}
+@media(max-width:600px){
+ [data-testid="stMain"] [class*="st-key-chart_card_"]{padding:14px!important}
+}
