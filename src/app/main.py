@@ -704,6 +704,10 @@ def executar_aplicacao() -> None:
     pagina = st.navigation(list(paginas.values()), position="hidden")
     with st.sidebar:
         apply_custom_css()
+        # O tema visual compartilhado preserva os componentes e filtros nativos.
+        from pathlib import Path
+        visual_css = Path(__file__).resolve().parent / "assets" / "visual_theme.css"
+        st.markdown(f"<style>{visual_css.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
     sidebar_filters(paginas)
     pagina.run()
 
