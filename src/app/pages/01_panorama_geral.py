@@ -221,47 +221,51 @@ def renderizar_evolucao_mensal(
     series: pd.DataFrame, complete: pd.DatetimeIndex, agosto_2022_ausente: bool
 ) -> None:
     """Renderiza a série regional e sinaliza a competência ausente de agosto/2022."""
-    st.subheader("Evolução mensal")
-    st.markdown(
-        "Apresenta a **quantidade de exames registrada a cada mês** no recorte "
-        "selecionado, permitindo observar aumentos, reduções e possíveis padrões ao longo do tempo."
-    )
-    with st.popover("ⓘ Como ler", help="Como interpretar a evolução mensal · 1", use_container_width=False):
+    with st.container(key="chart_card_01_panorama_geral_223", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.subheader("Evolução mensal")
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar a evolução mensal · 1", use_container_width=False):
+                st.markdown(
+                    "**Eixo horizontal:** meses e anos. **Eixo vertical:** quantidade de exames. "
+                    "Pontos mais altos indicam maior volume mensal; pontos mais baixos, menor volume. "
+                    "Meses sem dados aparecem como interrupções da linha, e **não como zero exames**. "
+                    "Os valores se referem a exames registrados, não a mulheres distintas. "
+                    "O gráfico permite observar padrões, mas não determinar suas causas."
+                )
         st.markdown(
-            "**Eixo horizontal:** meses e anos. **Eixo vertical:** quantidade de exames. "
-            "Pontos mais altos indicam maior volume mensal; pontos mais baixos, menor volume. "
-            "Meses sem dados aparecem como interrupções da linha, e **não como zero exames**. "
-            "Os valores se referem a exames registrados, não a mulheres distintas. "
-            "O gráfico permite observar padrões, mas não determinar suas causas."
+            "Apresenta a **quantidade de exames registrada a cada mês** no recorte "
+            "selecionado, permitindo observar aumentos, reduções e possíveis padrões ao longo do tempo."
         )
-    fig = px.line(x=complete, y=series["quantidade"], markers=True,
-                  labels={"x": "Competência", "y": "Exames registrados"},
-                  color_discrete_sequence=[OCEAN])
-    fig.update_traces(connectgaps=False,
-                      hovertemplate="%{x|%m/%Y}<br>%{y:,.0f} exames<extra></extra>")
-    axis_dates = complete[::max(1, len(complete) // 12)].tolist()
-    if agosto_2022_ausente and COMPETENCIA_AUSENTE not in axis_dates:
-        # Substitui o rótulo mais próximo para evitar sobreposição no eixo.
-        nearest = min(
-            range(len(axis_dates)),
-            key=lambda i: abs(axis_dates[i] - COMPETENCIA_AUSENTE),
-        )
-        axis_dates[nearest] = COMPETENCIA_AUSENTE
-        axis_dates.sort()
-    axis_labels = []
-    for date in axis_dates:
-        label = f"{MESES_ABREV[date.month - 1]}/{str(date.year)[2:]}"
-        if agosto_2022_ausente and date == COMPETENCIA_AUSENTE:
-            label = f"<b>{label}*</b>"
-        axis_labels.append(label)
-    fig.update_xaxes(tickmode="array", tickvals=axis_dates, ticktext=axis_labels)
-    fig.update_yaxes(tickformat=",d")
-    display_chart(fig, filename="panorama_evolucao_mensal.png")
-    if agosto_2022_ausente:
-        st.caption(
-            r"\* Agosto/2022 — sem registros na base analisada. "
-            "A lacuna não representa zero exames."
-        )
+        fig = px.line(x=complete, y=series["quantidade"], markers=True,
+                      labels={"x": "Competência", "y": "Exames registrados"},
+                      color_discrete_sequence=[OCEAN])
+        fig.update_traces(connectgaps=False,
+                          hovertemplate="%{x|%m/%Y}<br>%{y:,.0f} exames<extra></extra>")
+        axis_dates = complete[::max(1, len(complete) // 12)].tolist()
+        if agosto_2022_ausente and COMPETENCIA_AUSENTE not in axis_dates:
+            # Substitui o rótulo mais próximo para evitar sobreposição no eixo.
+            nearest = min(
+                range(len(axis_dates)),
+                key=lambda i: abs(axis_dates[i] - COMPETENCIA_AUSENTE),
+            )
+            axis_dates[nearest] = COMPETENCIA_AUSENTE
+            axis_dates.sort()
+        axis_labels = []
+        for date in axis_dates:
+            label = f"{MESES_ABREV[date.month - 1]}/{str(date.year)[2:]}"
+            if agosto_2022_ausente and date == COMPETENCIA_AUSENTE:
+                label = f"<b>{label}*</b>"
+            axis_labels.append(label)
+        fig.update_xaxes(tickmode="array", tickvals=axis_dates, ticktext=axis_labels)
+        fig.update_yaxes(tickformat=",d")
+        display_chart(fig, filename="panorama_evolucao_mensal.png")
+        if agosto_2022_ausente:
+            st.caption(
+                r"\* Agosto/2022 — sem registros na base analisada. "
+                "A lacuna não representa zero exames."
+            )
 
 
 def renderizar_volume_municipal(bycity: pd.DataFrame) -> None:
@@ -271,45 +275,49 @@ def renderizar_volume_municipal(bycity: pd.DataFrame) -> None:
         'Distribuição e evolução municipal</h2>', unsafe_allow_html=True,
     )
 
-    st.subheader("Volume de exames por município")
-    st.markdown(
-        "Compara o **total de exames registrados em cada município** durante "
-        "o período selecionado, destacando os maiores e menores volumes."
-    )
-    with st.popover("ⓘ Como ler", help="Como interpretar o volume municipal · 2", use_container_width=False):
+    with st.container(key="chart_card_01_panorama_geral_273", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.subheader("Volume de exames por município")
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar o volume municipal · 2", use_container_width=False):
+                st.markdown(
+                    "Cada barra representa um município; barras mais longas indicam "
+                    "mais exames acumulados no período. A comparação utiliza **quantidades absolutas**, "
+                    "não taxas populacionais. Municípios maiores podem apresentar volumes maiores "
+                    "sem que isso represente maior cobertura ou melhor desempenho no rastreamento."
+                )
         st.markdown(
-            "Cada barra representa um município; barras mais longas indicam "
-            "mais exames acumulados no período. A comparação utiliza **quantidades absolutas**, "
-            "não taxas populacionais. Municípios maiores podem apresentar volumes maiores "
-            "sem que isso represente maior cobertura ou melhor desempenho no rastreamento."
+            "Compara o **total de exames registrados em cada município** durante "
+            "o período selecionado, destacando os maiores e menores volumes."
         )
-    with st.container(key="panorama_volume_sort_panel"):
-        ordem_volume = st.selectbox(
-            "Ordenar por",
-            ["A–Z", "Maior para menor"],
-            index=1,
-            key="ordenacao_volume_municipios_panorama",
-        )
-    if ordem_volume == "A–Z":
-        bars = bycity.sort_values(
-            "municipio", key=lambda nomes: nomes.str.casefold(), kind="stable"
-        )
-    else:
-        bars = bycity.sort_values(
-            ["quantidade", "municipio"], ascending=[False, True], kind="stable"
-        )
-    # Em barras horizontais, a última categoria é exibida no topo.
-    ordem_eixo = list(reversed(bars["municipio"].tolist()))
-    fig = px.bar(bars, x="quantidade", y="municipio", orientation="h",
-                 color_discrete_sequence=[OCEAN],
-                 labels={"quantidade":"Exames registrados", "municipio":"Município"},
-                 text="quantidade")
-    fig.update_traces(texttemplate="%{text:,.0f}", textposition="outside",
-                      cliponaxis=False,
-                      hovertemplate="%{y}<br>%{x:,.0f} exames<extra></extra>")
-    fig.update_xaxes(tickformat=",d", range=[0, max(1, bars.quantidade.max())*1.22])
-    fig.update_yaxes(categoryorder="array", categoryarray=ordem_eixo)
-    display_chart(fig, filename="panorama_volume_municipio.png")
+        with st.container(key="panorama_volume_sort_panel"):
+            ordem_volume = st.selectbox(
+                "Ordenar por",
+                ["A–Z", "Maior para menor"],
+                index=1,
+                key="ordenacao_volume_municipios_panorama",
+            )
+        if ordem_volume == "A–Z":
+            bars = bycity.sort_values(
+                "municipio", key=lambda nomes: nomes.str.casefold(), kind="stable"
+            )
+        else:
+            bars = bycity.sort_values(
+                ["quantidade", "municipio"], ascending=[False, True], kind="stable"
+            )
+        # Em barras horizontais, a última categoria é exibida no topo.
+        ordem_eixo = list(reversed(bars["municipio"].tolist()))
+        fig = px.bar(bars, x="quantidade", y="municipio", orientation="h",
+                     color_discrete_sequence=[OCEAN],
+                     labels={"quantidade":"Exames registrados", "municipio":"Município"},
+                     text="quantidade")
+        fig.update_traces(texttemplate="%{text:,.0f}", textposition="outside",
+                          cliponaxis=False,
+                          hovertemplate="%{y}<br>%{x:,.0f} exames<extra></extra>")
+        fig.update_xaxes(tickformat=",d", range=[0, max(1, bars.quantidade.max())*1.22])
+        fig.update_yaxes(categoryorder="array", categoryarray=ordem_eixo)
+        display_chart(fig, filename="panorama_volume_municipio.png")
 
 
 def renderizar_evolucao_anual(
@@ -319,149 +327,153 @@ def renderizar_evolucao_anual(
 
     A grade usa os anos selecionados e mantém NaN onde não há registro.
     """
-    st.subheader("Evolução anual de exames por município")
-    st.markdown(
-        "Mostra a **evolução anual do volume de exames em cada município**, "
-        "em gráficos separados para facilitar a comparação de tendências."
-    )
-    with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual · 3", use_container_width=False):
+    with st.container(key="chart_card_01_panorama_geral_321", border=True):
+        title_col, help_col = st.columns([5, 1.4], vertical_alignment="center")
+        with title_col:
+            st.subheader("Evolução anual de exames por município")
+        with help_col:
+            with st.popover("ⓘ Como ler", help="Como interpretar a evolução anual · 3", use_container_width=False):
+                st.markdown(
+                    "**Eixo horizontal:** anos selecionados. **Eixo vertical:** quantidade anual "
+                    "de exames do município. Linhas ascendentes indicam aumento de registros; "
+                    "descendentes, redução. Anos sem registros não são tratados como zero. "
+                    "As diferenças percentuais entre anos consecutivos podem ser consultadas "
+                    "na seção **03 — Variação anual da produção**."
+                )
+                if agosto_2022_ausente:
+                    st.warning(
+                        "Agosto/2022 não possui registros no recorte: o total anual de 2022 "
+                        "pode ficar subestimado em comparações com outros anos."
+                    )
         st.markdown(
-            "**Eixo horizontal:** anos selecionados. **Eixo vertical:** quantidade anual "
-            "de exames do município. Linhas ascendentes indicam aumento de registros; "
-            "descendentes, redução. Anos sem registros não são tratados como zero. "
-            "As diferenças percentuais entre anos consecutivos podem ser consultadas "
-            "na seção **03 — Variação anual da produção**."
+            "Mostra a **evolução anual do volume de exames em cada município**, "
+            "em gráficos separados para facilitar a comparação de tendências."
         )
-        if agosto_2022_ausente:
-            st.warning(
-                "Agosto/2022 não possui registros no recorte: o total anual de 2022 "
-                "pode ficar subestimado em comparações com outros anos."
+        if not annual.empty:
+            st.markdown("""
+                <style>
+                /* Somente o seletor de ordenação das facetas do panorama geral. */
+                .st-key-panorama_sort_panel [data-testid="stSelectbox"] label p {
+                    color: #1A3B5C !important;
+                    font-weight: 700 !important;
+                    font-size: 0.88rem !important;
+                }
+                .st-key-panorama_sort_panel [data-baseweb="select"] > div {
+                    background-color: #FFFFFF !important;
+                    border: 1.5px solid #8FAFC5 !important;
+                    border-radius: 9px !important;
+                    min-height: 43px !important;
+                    box-shadow: 0 2px 7px rgba(26,59,92,0.07) !important;
+                }
+                .st-key-panorama_sort_panel [data-baseweb="select"] > div:hover {
+                    border-color: #006C9A !important;
+                }
+                .st-key-panorama_sort_panel [data-baseweb="select"] > div:focus-within {
+                    border-color: #006C9A !important;
+                    box-shadow: 0 0 0 2px rgba(0,108,154,0.18) !important;
+                }
+                .st-key-panorama_sort_panel [data-baseweb="select"] * {
+                    color: #1A3B5C !important;
+                }
+                .st-key-panorama_sort_panel [data-baseweb="select"] svg {
+                    fill: #006C9A !important;
+                }
+                </style>
+            """, unsafe_allow_html=True)
+            with st.container(key="panorama_sort_panel"):
+                order = st.selectbox(
+                    "Ordenar por",
+                    ["A–Z", "Maior para menor"],
+                    key="sort_facetas_panorama",
+                )
+            municipalities = sorted(annual["municipio"].unique())
+            if order == "Maior para menor":
+                totals = annual.groupby("municipio")["quantidade"].sum(min_count=1)
+                municipalities.sort(
+                    key=lambda city: (
+                        -totals.loc[city] if pd.notna(totals.loc[city]) else float("inf"),
+                        city.casefold(),
+                    )
+                )
+
+            # A grade preserva anos ausentes como lacunas nas facetas.
+            years_axis = sorted(years)
+            grid = pd.MultiIndex.from_product(
+                [municipalities, years_axis], names=["municipio", "ano"]
             )
-    if not annual.empty:
-        st.markdown("""
-            <style>
-            /* Somente o seletor de ordenação das facetas do panorama geral. */
-            .st-key-panorama_sort_panel [data-testid="stSelectbox"] label p {
-                color: #1A3B5C !important;
-                font-weight: 700 !important;
-                font-size: 0.88rem !important;
-            }
-            .st-key-panorama_sort_panel [data-baseweb="select"] > div {
-                background-color: #FFFFFF !important;
-                border: 1.5px solid #8FAFC5 !important;
-                border-radius: 9px !important;
-                min-height: 43px !important;
-                box-shadow: 0 2px 7px rgba(26,59,92,0.07) !important;
-            }
-            .st-key-panorama_sort_panel [data-baseweb="select"] > div:hover {
-                border-color: #006C9A !important;
-            }
-            .st-key-panorama_sort_panel [data-baseweb="select"] > div:focus-within {
-                border-color: #006C9A !important;
-                box-shadow: 0 0 0 2px rgba(0,108,154,0.18) !important;
-            }
-            .st-key-panorama_sort_panel [data-baseweb="select"] * {
-                color: #1A3B5C !important;
-            }
-            .st-key-panorama_sort_panel [data-baseweb="select"] svg {
-                fill: #006C9A !important;
-            }
-            </style>
-        """, unsafe_allow_html=True)
-        with st.container(key="panorama_sort_panel"):
-            order = st.selectbox(
-                "Ordenar por",
-                ["A–Z", "Maior para menor"],
-                key="sort_facetas_panorama",
+            annual = annual.set_index(["municipio", "ano"]).reindex(grid).reset_index()
+            annual["ano_rotulo"] = annual["ano"].astype(int).astype(str)
+
+            fig = px.line(
+                annual,
+                x="ano_rotulo",
+                y="quantidade",
+                facet_col="municipio",
+                facet_col_wrap=3,
+                facet_col_spacing=0.045,
+                facet_row_spacing=0.085,
+                category_orders={
+                    "municipio": municipalities,
+                    "ano_rotulo": [str(year) for year in years_axis],
+                },
+                markers=True,
+                color_discrete_sequence=[OCEAN],
+                labels={
+                    "ano_rotulo": "Ano",
+                    "quantidade": "Exames registrados",
+                    "municipio": "Município",
+                },
             )
-        municipalities = sorted(annual["municipio"].unique())
-        if order == "Maior para menor":
-            totals = annual.groupby("municipio")["quantidade"].sum(min_count=1)
-            municipalities.sort(
-                key=lambda city: (
-                    -totals.loc[city] if pd.notna(totals.loc[city]) else float("inf"),
-                    city.casefold(),
+            fig.for_each_annotation(
+                lambda annotation: annotation.update(
+                    text=annotation.text.split("=", 1)[-1],
+                    font=dict(size=12, color="#1A3B5C"),
                 )
             )
-
-        # A grade preserva anos ausentes como lacunas nas facetas.
-        years_axis = sorted(years)
-        grid = pd.MultiIndex.from_product(
-            [municipalities, years_axis], names=["municipio", "ano"]
-        )
-        annual = annual.set_index(["municipio", "ano"]).reindex(grid).reset_index()
-        annual["ano_rotulo"] = annual["ano"].astype(int).astype(str)
-
-        fig = px.line(
-            annual,
-            x="ano_rotulo",
-            y="quantidade",
-            facet_col="municipio",
-            facet_col_wrap=3,
-            facet_col_spacing=0.045,
-            facet_row_spacing=0.085,
-            category_orders={
-                "municipio": municipalities,
-                "ano_rotulo": [str(year) for year in years_axis],
-            },
-            markers=True,
-            color_discrete_sequence=[OCEAN],
-            labels={
-                "ano_rotulo": "Ano",
-                "quantidade": "Exames registrados",
-                "municipio": "Município",
-            },
-        )
-        fig.for_each_annotation(
-            lambda annotation: annotation.update(
-                text=annotation.text.split("=", 1)[-1],
-                font=dict(size=12, color="#1A3B5C"),
+            fig.update_traces(
+                line=dict(width=2.5),
+                marker=dict(size=7),
+                connectgaps=False,
+                hovertemplate="Ano: %{x}<br>Exames registrados: %{y:,.0f}<extra></extra>",
             )
-        )
-        fig.update_traces(
-            line=dict(width=2.5),
-            marker=dict(size=7),
-            connectgaps=False,
-            hovertemplate="Ano: %{x}<br>Exames registrados: %{y:,.0f}<extra></extra>",
-        )
-        fig.update_xaxes(
-            matches=None, showticklabels=True, title_text=None,
-            type="category", categoryorder="array",
-            categoryarray=[str(year) for year in years_axis],
-        )
-        fig.update_yaxes(
-            matches=None, showticklabels=True, title_text=None,
-            rangemode="tozero", tickformat=",d",
-            gridcolor="#E9EDF1", zeroline=False,
-        )
-        fig.add_annotation(
-            x=-0.065, y=0.5, xref="paper", yref="paper",
-            text="Exames registrados", textangle=-90, showarrow=False,
-            font=dict(family="Arial", size=13, color="#1A3B5C"),
-            xanchor="center", yanchor="middle",
-        )
-        fig.add_annotation(
-            x=0.5, y=-0.025, xref="paper", yref="paper",
-            text="Anos", showarrow=False,
-            font=dict(family="Arial", size=13, color="#1A3B5C"),
-            xanchor="center", yanchor="top",
-        )
-        fig.update_layout(
-            height=max(480, 285 * ((len(municipalities) + 2) // 3)),
-            showlegend=False,
-            margin=dict(l=95, r=15, t=55, b=105),
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="white",
-            font=dict(color="#1A3B5C", size=11),
-        )
-        st.caption(
-            "No computador, passe o mouse sobre os pontos para consultar os valores. "
-            "No celular, toque nos pontos e deslize o gráfico para os lados."
-        )
-        chart_with_right_click_download(
-            fig, filename="panorama_exames_anuais_municipios.png",
-            height=fig.layout.height, min_chart_width=820
-        )
+            fig.update_xaxes(
+                matches=None, showticklabels=True, title_text=None,
+                type="category", categoryorder="array",
+                categoryarray=[str(year) for year in years_axis],
+            )
+            fig.update_yaxes(
+                matches=None, showticklabels=True, title_text=None,
+                rangemode="tozero", tickformat=",d",
+                gridcolor="#E9EDF1", zeroline=False,
+            )
+            fig.add_annotation(
+                x=-0.065, y=0.5, xref="paper", yref="paper",
+                text="Exames registrados", textangle=-90, showarrow=False,
+                font=dict(family="Arial", size=13, color="#1A3B5C"),
+                xanchor="center", yanchor="middle",
+            )
+            fig.add_annotation(
+                x=0.5, y=-0.025, xref="paper", yref="paper",
+                text="Anos", showarrow=False,
+                font=dict(family="Arial", size=13, color="#1A3B5C"),
+                xanchor="center", yanchor="top",
+            )
+            fig.update_layout(
+                height=max(480, 285 * ((len(municipalities) + 2) // 3)),
+                showlegend=False,
+                margin=dict(l=95, r=15, t=55, b=105),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="white",
+                font=dict(color="#1A3B5C", size=11),
+            )
+            st.caption(
+                "No computador, passe o mouse sobre os pontos para consultar os valores. "
+                "No celular, toque nos pontos e deslize o gráfico para os lados."
+            )
+            chart_with_right_click_download(
+                fig, filename="panorama_exames_anuais_municipios.png",
+                height=fig.layout.height, min_chart_width=820
+            )
 
 
 def construir_matriz_html(pivo_var: pd.DataFrame) -> str:
