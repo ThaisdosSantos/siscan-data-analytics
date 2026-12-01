@@ -461,6 +461,20 @@ def construir_diagrama_territorial(
             hoverinfo="skip", showlegend=False,
         ))
 
+    # Rótulos acima das camadas de bolhas, sem interceptar o hover.
+    for municipality, x, y in TERRITORIOS:
+        nome = {
+            "Santana do Livramento": "Livramento",
+            "Santa Margarida do Sul": "Sta. Margarida",
+        }.get(municipality, municipality)
+        fig.add_annotation(
+            x=x, y=y, text=html.escape(nome), showarrow=False,
+            yshift=-13, xanchor="center", yanchor="middle",
+            font=dict(size=10, color=NAVY if municipality in selecionados else "#64788a"),
+            bgcolor="rgba(255,255,255,0.88)", borderpad=2,
+            captureevents=False,
+        )
+
     # Sem trava quadrada: o diagrama preenche a largura do card em qualquer zoom.
     # As bolhas seguem circulares porque marcadores Plotly são medidos em pixels.
     fig.update_xaxes(visible=False, range=[-9, 109], fixedrange=True)
@@ -610,7 +624,7 @@ def renderizar_graficos(
             )
             fig = construir_diagrama_territorial(agregar_municipios(df), selecionados)
             chart_with_right_click_download(fig, filename="visao_executiva_territorial.png", height=fig.layout.height)
-            st.caption("Passe o mouse sobre uma bolha para consultar o município.")
+            st.caption("Passe o mouse sobre uma bolha para consultar o total de exames do município.")
 
     with right:
         with st.container(border=True, key="exec-month-card"):
